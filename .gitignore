@@ -21,3 +21,8 @@ desktop.ini
 *.tmp
 *.bak
 ~$*
+
+# Configuração local com chaves (o modelo é .env.example)
+.env
+.env.*
+!.env.example

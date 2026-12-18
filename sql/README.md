@@ -1,12 +1,27 @@
 # SQL — fase online
 
-Esta pasta guarda o esquema do banco (PostgreSQL) para quando o app deixar de ser só local.
+Esta pasta guarda o esquema do banco para quando o app deixar de ser só local.
 O app offline continua funcionando sem nada disso.
+
+**Decisão (18/12/2026):** banco **Supabase** (PostgreSQL) e hospedagem da interface **Cloudflare**
+(Pages, arquivos estáticos). O APK continua funcionando offline; a versão online fala com o Supabase.
 
 ## O que já existe
 
 - `001-esquema-inicial.sql` — tabelas espelhando o estado atual do app (cadastros, catálogo,
   notas, boletos, coletas, entradas do recebimento, controle de validade e licenças).
+- `002-supabase-rls.sql` — **rascunho** da base Supabase: perfis ligados ao `auth.users`, empresa do
+  usuário, `empresa_id` nas tabelas raiz e RLS (cada empresa vê só os próprios dados). Ajustar quando
+  as tabelas do Sistema Linear chegarem.
+
+## Regras do Supabase que o projeto segue
+
+1. O app usa só a **anon key** + RLS; `service_role` nunca vai para o app nem para o repositório.
+2. Chaves e segredos ficam em variáveis de ambiente (Cloudflare Pages → Settings → Environment
+   variables), nunca no código. Veja `.env.example`.
+3. `auth.uid()` sempre dentro de subselect nas políticas (`(select auth.uid())`) e índice em toda
+   coluna usada por política.
+4. Funções de apoio em schema privado (`private.`), com `security definer` e `search_path = ''`.
 
 ## Como importar tabelas do Sistema Linear
 

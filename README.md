@@ -33,6 +33,14 @@ sem servidor e sem internet, com os dados no aparelho (`localStorage`).
 
 Requisitos do build: Android SDK (build-tools 36, plataforma 37), JDK 17+ e PowerShell.
 
+## Fase online (em preparação)
+
+- Banco: **Supabase** (PostgreSQL). Esquema em `sql/` (`001-esquema-inicial.sql`,
+  `002-supabase-rls.sql` com RLS por empresa).
+- Hospedagem da interface: **Cloudflare** (Pages, estático). Variáveis de ambiente do Supabase
+  ficam no painel do Cloudflare, nunca no repositório (modelo em `.env.example`).
+- O APK continua offline-first; a sincronização com o banco entra nas próximas rodadas.
+
 ## Segredos
 
 Nunca comitar: `licenca/chave-privada.pem`, keystores e APKs (use Releases).
