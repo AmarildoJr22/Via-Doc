@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arquitetura 3D | Via Documentos Metro Edition</title>
+
+    <!-- Meta-tags do Reversa para auto-discovery -->
+    <meta name="reversa-category" content="diagram">
+    <meta name="reversa-template" content="arquitetura">
+    <meta name="reversa-source-md" content="../_reversa_sdd/architecture.md">
+    <meta name="reversa-producer-agent" content="reversa-docs-mapper">
+    <meta name="reversa-generated-at" content="2026-11-29T01:23:21.361Z">
+    <meta name="reversa-schema-version" content="1">
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/pages.css">
+    <script src="assets/vendor/three.min.js"></script>
+    <script src="assets/vendor/OrbitControls.js"></script>
+</head>
+<body data-style="sober" data-page="arquitetura">
+
+    <header class="reversa-doc-header">
+        <a class="reversa-doc-logo" href="index.html" aria-label="Início">
+            <span class="seal" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Selo generativo"><rect width="64" height="64" fill="#f5f3ee"/><polygon points="13.53,10.75 41.17,5.37 59.64,26.63 50.47,53.25 22.83,58.63 4.36,37.37" fill="none" stroke="#3d4a5c" stroke-width="0.77" stroke-linejoin="round" opacity="1.00"/><polygon points="20.19,14.49 41.26,13.02 53.07,30.53 43.81,49.51 22.74,50.98 10.93,33.47" fill="none" stroke="#7c8a99" stroke-width="1.08" stroke-linejoin="round" opacity="0.85"/><polygon points="25.61,19.45 39.67,20.19 46.06,32.74 38.39,44.55 24.33,43.81 17.94,31.26" fill="none" stroke="#a06b4a" stroke-width="1.38" stroke-linejoin="round" opacity="0.70"/><circle cx="32" cy="32" r="3.84" fill="#1e2937"/></svg></span>
+            <span class="project-name">Via Documentos Metro Edition</span>
+        </a>
+        <nav class="reversa-doc-nav" aria-label="Seções da documentação">
+            <a href="index.html" data-page-id="index">Visão geral</a><a href="arquitetura.html" data-page-id="arquitetura">Arquitetura 3D</a><a href="modulos.html" data-page-id="modulos">Módulos</a><a href="metricas.html" data-page-id="metricas">Métricas</a><a href="glossario.html" data-page-id="glossario">Glossário</a><a href="deck.html" data-page-id="deck">Deck</a>
+        </nav>
+        <div class="reversa-doc-toolbar">
+            <button type="button" class="theme-toggle" aria-label="Alternar tema">
+                <span class="theme-toggle-label">Tema</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="reversa-doc-main" role="main">
+        <div class="reversa-doc-payload">
+            <h1 class="reversa-doc-title">Arquitetura 3D</h1>
+            
+<section class="reversa-doc-3d-stage" data-mode="code-city">
+  <div id="three-canvas" class="reversa-doc-three-canvas"></div>
+  <div class="reversa-doc-3d-loader" aria-live="polite">Carregando Code City...</div>
+</section>
+<p class="reversa-doc-note">Projeto single-file: o "Code City" representa os <strong>módulos lógicos</strong> (features). Altura = peso do módulo (nº de requisitos funcionais). Cor = complexidade (cinza=baixa, terracota=média, azul=alta). O LOC real é por arquivo (ver Métricas).</p>
+<details class="reversa-doc-3d-legend"><summary>Legenda</summary>
+<ul><li>Altura do prédio: peso do módulo (nº de RF).</li><li>Cor: complexidade (cinza/terracota/azul).</li><li>Uma placa por módulo (distrito).</li></ul></details>
+        </div>
+    </main>
+
+    <aside class="reversa-doc-sidebar" aria-label="Controles" data-page="arquitetura">
+        
+    <h2>Controles</h2>
+    <label>Escala vertical <input type="range" data-param="verticalScale" data-default="1" min="0.4" max="2" step="0.1" value="1"></label>
+    <label>Intensidade da luz <input type="range" data-param="light" data-default="0.8" min="0.2" max="2" step="0.1" value="0.8"></label>
+    <button type="button" data-action="reset">Reset</button>
+    <button type="button" data-action="export-png">Download PNG</button>
+    </aside>
+
+    <footer class="reversa-doc-footer">
+        <span class="reversa-doc-footer-text">
+            Gerado por Reversa em <time datetime="2026-11-29T01:23:21.361Z">28/11/2026, 22:23:21</time>
+        </span>
+        <span class="reversa-doc-footer-sep" aria-hidden="true">·</span>
+        <a href="../_reversa_sdd/architecture.md" class="reversa-doc-source-link">Fonte em markdown</a>
+    </footer>
+
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/nav.js"></script>
+    <script src="assets/js/sidebar.js"></script>
+    <script src="assets/js/page-arquitetura.js"></script>
+</body>
+</html>

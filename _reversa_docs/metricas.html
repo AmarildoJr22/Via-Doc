@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Métricas | Via Documentos Metro Edition</title>
+
+    <!-- Meta-tags do Reversa para auto-discovery -->
+    <meta name="reversa-category" content="diagram">
+    <meta name="reversa-template" content="metricas">
+    <meta name="reversa-source-md" content="../_reversa_sdd/traceability/code-spec-matrix.md">
+    <meta name="reversa-producer-agent" content="reversa-docs-analyst">
+    <meta name="reversa-generated-at" content="2026-11-29T01:23:21.361Z">
+    <meta name="reversa-schema-version" content="1">
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/pages.css">
+    <script src="assets/vendor/highcharts.js"></script>
+    <script src="assets/vendor/highcharts-accessibility.js"></script>
+    <script src="assets/vendor/highcharts-exporting.js"></script>
+    <script src="assets/vendor/highcharts-treemap.js"></script>
+</head>
+<body data-style="sober" data-page="metricas">
+
+    <header class="reversa-doc-header">
+        <a class="reversa-doc-logo" href="index.html" aria-label="Início">
+            <span class="seal" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Selo generativo"><rect width="64" height="64" fill="#f5f3ee"/><polygon points="13.53,10.75 41.17,5.37 59.64,26.63 50.47,53.25 22.83,58.63 4.36,37.37" fill="none" stroke="#3d4a5c" stroke-width="0.77" stroke-linejoin="round" opacity="1.00"/><polygon points="20.19,14.49 41.26,13.02 53.07,30.53 43.81,49.51 22.74,50.98 10.93,33.47" fill="none" stroke="#7c8a99" stroke-width="1.08" stroke-linejoin="round" opacity="0.85"/><polygon points="25.61,19.45 39.67,20.19 46.06,32.74 38.39,44.55 24.33,43.81 17.94,31.26" fill="none" stroke="#a06b4a" stroke-width="1.38" stroke-linejoin="round" opacity="0.70"/><circle cx="32" cy="32" r="3.84" fill="#1e2937"/></svg></span>
+            <span class="project-name">Via Documentos Metro Edition</span>
+        </a>
+        <nav class="reversa-doc-nav" aria-label="Seções da documentação">
+            <a href="index.html" data-page-id="index">Visão geral</a><a href="arquitetura.html" data-page-id="arquitetura">Arquitetura 3D</a><a href="modulos.html" data-page-id="modulos">Módulos</a><a href="metricas.html" data-page-id="metricas">Métricas</a><a href="glossario.html" data-page-id="glossario">Glossário</a><a href="deck.html" data-page-id="deck">Deck</a>
+        </nav>
+        <div class="reversa-doc-toolbar">
+            <button type="button" class="theme-toggle" aria-label="Alternar tema">
+                <span class="theme-toggle-label">Tema</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="reversa-doc-main" role="main">
+        <div class="reversa-doc-payload">
+            <h1 class="reversa-doc-title">Métricas</h1>
+            
+<section class="reversa-doc-dashboard" data-layout="grid-3">
+  <article class="reversa-doc-chart"><h2>Peso por módulo</h2><div id="chart-treemap"></div></article>
+  <article class="reversa-doc-chart"><h2>Complexidade</h2><div id="chart-complexity"></div></article>
+  <article class="reversa-doc-chart"><h2>Distribuição de RF</h2><div id="chart-histogram"></div></article>
+</section>
+<section class="reversa-doc-chart" style="margin-top:18px"><h2>Dependências entre módulos</h2><div id="chart-dependencias"></div></section>
+<section class="reversa-doc-chart" style="margin-top:18px"><h2>Arquivos e LOC real</h2><div id="files-table"></div></section>
+        </div>
+    </main>
+
+    <aside class="reversa-doc-sidebar" aria-label="Controles" data-page="metricas">
+        <h2>Nota</h2><p class="reversa-doc-note">Peso = nº de requisitos funcionais por módulo (o código é single-file; o LOC não é separável por módulo). O LOC real por arquivo está na tabela abaixo dos gráficos. Complexidade de compartilhamento-whatsapp, configuracao-empresa e pwa-offline é valor padrão (não constam em <code>modules.json</code>).</p>
+    </aside>
+
+    <footer class="reversa-doc-footer">
+        <span class="reversa-doc-footer-text">
+            Gerado por Reversa em <time datetime="2026-11-29T01:23:21.361Z">28/11/2026, 22:23:21</time>
+        </span>
+        <span class="reversa-doc-footer-sep" aria-hidden="true">·</span>
+        <a href="../_reversa_sdd/traceability/code-spec-matrix.md" class="reversa-doc-source-link">Fonte em markdown</a>
+    </footer>
+
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/nav.js"></script>
+    <script src="assets/js/sidebar.js"></script>
+    <script src="assets/js/page-metricas.js"></script>
+</body>
+</html>

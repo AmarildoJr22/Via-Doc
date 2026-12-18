@@ -1,0 +1,67 @@
+{
+  "generated_at": "2026-11-28T00:00:00Z",
+  "project_root": "D:/Projetos/APK/software-engineering-master-agent/Reversa/Via_Documentos_Metro_Edition_HTML_PWA_Pacote",
+  "languages": [
+    { "name": "JavaScript", "extensions": [".html (inline)", ".js"], "file_count": 2 },
+    { "name": "HTML", "extensions": [".html"], "file_count": 1 },
+    { "name": "CSS", "extensions": [".html (inline <style>)"], "file_count": 1 }
+  ],
+  "primary_language": "JavaScript (ES5, embutido em HTML)",
+  "frameworks": [
+    { "name": "PWA (Web App Manifest + Service Worker)", "version": null, "source": "manifest.webmanifest + sw.js" },
+    { "name": "zxing-wasm (CDN, sob demanda)", "version": "2.0.0", "source": "index.html linhas 2178-2181" }
+  ],
+  "package_manager": null,
+  "entry_points": [
+    { "path": "HTML/index.html", "type": "app_entry" },
+    { "path": "HTML/sw.js", "type": "service_worker" }
+  ],
+  "config_files": [
+    "HTML/manifest.webmanifest",
+    "HTML/LEIA-ME.md"
+  ],
+  "ci_cd": [],
+  "docker": null,
+  "database_hints": [],
+  "test_framework": null,
+  "test_file_count": 0,
+  "modules": [
+    "ui-tema-metro",
+    "estado-persistencia-localstorage",
+    "notas-fiscais",
+    "coletas (inventario/devolucao/validade)",
+    "catalogo-produtos",
+    "scanner-codigos (BarcodeDetector / ZXing-WASM / nativo)",
+    "compartilhamento (Web Share / wa.me / download)",
+    "historico",
+    "pwa-offline"
+  ],
+  "total_files": 7,
+  "external_integrations": [
+    { "name": "cdn.jsdelivr.net / unpkg.com", "type": "cdn", "evidence": "index.html:2178-2181" },
+    { "name": "wa.me", "type": "deeplink_whatsapp", "evidence": "index.html:2092-2095" },
+    { "name": "Web Share API", "type": "browser_api", "evidence": "index.html:2108-2146" },
+    { "name": "BarcodeDetector", "type": "browser_api", "evidence": "index.html:2319-2361" },
+    { "name": "getUserMedia", "type": "browser_api", "evidence": "index.html:2386-2424" },
+    { "name": "AndroidScanner / ViaNativeScanner", "type": "native_bridge_android", "evidence": "index.html:2279-2296, 4167-4175" }
+  ],
+  "persistence": {
+    "mechanism": "localStorage",
+    "keys": ["viaDocumentos_v12 (atual)", "viaDocumentos_v11 (migração)", "viaDocumentos_v10 (migração)"]
+  },
+  "organization_suggestion": {
+    "granularity": "feature",
+    "rationale": "Single-file sem pastas de domínio, roteamento de servidor ou specs BDD; os limites naturais são as features embutidas no JS do index.html.",
+    "signals": [],
+    "features": [
+      "notas-fiscais",
+      "coletas",
+      "catalogo-produtos",
+      "scanner-codigos",
+      "compartilhamento-whatsapp",
+      "configuracao-empresa",
+      "historico",
+      "pwa-offline"
+    ]
+  }
+}

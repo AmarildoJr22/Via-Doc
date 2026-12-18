@@ -1,0 +1,10 @@
+# Sem normalização de linha: os HTML do app são arquivos sensíveis a bytes
+# (encodings legados) e mudar CRLF/LF alteraria o conteúdo.
+* -text
+
+# Binários declarados (para o Git nunca tentar diff)
+*.apk binary
+*.png binary
+*.jar binary
+*.wasm binary
+*.zip binary

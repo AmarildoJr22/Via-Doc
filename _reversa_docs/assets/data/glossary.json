@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-29T01:16:07.267Z",
+  "source": "_reversa_sdd/domain.md",
+  "concepts": [
+    {
+      "term": "Filial",
+      "definition": "Unidade da rede onde o operador está; exibida no chip da topbar e em todas as mensagens enviadas."
+    },
+    {
+      "term": "Gerente",
+      "definition": "Responsável pela filial; assinatura nas mensagens."
+    },
+    {
+      "term": "Empresa",
+      "definition": "Uma das 3 empresas fixas (`EMPRESAS`), selecionada no cadastro."
+    },
+    {
+      "term": "Coleta",
+      "definition": "Sessão de contagem/registro de produtos, de um dos 3 tipos."
+    },
+    {
+      "term": "Inventário (`inventario`)",
+      "definition": "Contagem de estoque (cor cobalt)."
+    },
+    {
+      "term": "Devolução (`devolucao`)",
+      "definition": "Retorno de mercadoria ao fornecedor (cor mango); exige fornecedor."
+    },
+    {
+      "term": "Validade (`validade`)",
+      "definition": "Produtos com data de validade (cor magenta); cada lançamento carrega data."
+    },
+    {
+      "term": "Lançamento",
+      "definition": "Uma quantidade individual registrada para um item (permite múltiplas leituras do mesmo produto)."
+    },
+    {
+      "term": "Soma",
+      "definition": "Modo de exibição que agrupa os lançamentos de um item em um total."
+    },
+    {
+      "term": "Protocolo",
+      "definition": "Identificador `VD-&lt;timestamp36&gt;-&lt;aleatório&gt;` gerado ao salvar/enviar uma coleta."
+    },
+    {
+      "term": "Chave NFe",
+      "definition": "Chave de acesso de 44 dígitos da nota fiscal eletrônica."
+    },
+    {
+      "term": "Linha digitável",
+      "definition": "Representação numérica do boleto (47 dígitos bancário, 48 concessionária)."
+    },
+    {
+      "term": "Fator de vencimento",
+      "definition": "Número que, somado à data base FEBRABAN (2022-05-29), resulta no vencimento do boleto."
+    },
+    {
+      "term": "Catálogo",
+      "definition": "Lista local de produtos (EAN-13 + descrição), importável de arquivo texto."
+    },
+    {
+      "term": "Seed de exemplo",
+      "definition": "Catálogo fictício criado no primeiro uso, substituído na primeira importação real."
+    },
+    {
+      "term": "Envio",
+      "definition": "Ação de compartilhar mensagem/arquivo via Web Share ou WhatsApp."
+    },
+    {
+      "term": "Bip",
+      "definition": "Feedback sonoro de leitura de código (respeita `somAtivo`)."
+    }
+  ]
+}

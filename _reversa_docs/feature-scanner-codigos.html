@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feature: scanner-codigos | Via Documentos Metro Edition</title>
+
+    <!-- Meta-tags do Reversa para auto-discovery -->
+    <meta name="reversa-category" content="diagram">
+    <meta name="reversa-template" content="feature">
+    <meta name="reversa-source-md" content="../_reversa_sdd/scanner-codigos/requirements.md">
+    <meta name="reversa-producer-agent" content="reversa-docs-storyteller">
+    <meta name="reversa-generated-at" content="2026-11-29T01:23:21.361Z">
+    <meta name="reversa-schema-version" content="1">
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/pages.css">
+    
+</head>
+<body data-style="sober" data-page="feature-scanner-codigos">
+
+    <header class="reversa-doc-header">
+        <a class="reversa-doc-logo" href="index.html" aria-label="Início">
+            <span class="seal" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Selo generativo"><rect width="64" height="64" fill="#f5f3ee"/><polygon points="13.53,10.75 41.17,5.37 59.64,26.63 50.47,53.25 22.83,58.63 4.36,37.37" fill="none" stroke="#3d4a5c" stroke-width="0.77" stroke-linejoin="round" opacity="1.00"/><polygon points="20.19,14.49 41.26,13.02 53.07,30.53 43.81,49.51 22.74,50.98 10.93,33.47" fill="none" stroke="#7c8a99" stroke-width="1.08" stroke-linejoin="round" opacity="0.85"/><polygon points="25.61,19.45 39.67,20.19 46.06,32.74 38.39,44.55 24.33,43.81 17.94,31.26" fill="none" stroke="#a06b4a" stroke-width="1.38" stroke-linejoin="round" opacity="0.70"/><circle cx="32" cy="32" r="3.84" fill="#1e2937"/></svg></span>
+            <span class="project-name">Via Documentos Metro Edition</span>
+        </a>
+        <nav class="reversa-doc-nav" aria-label="Seções da documentação">
+            <a href="index.html" data-page-id="index">Visão geral</a><a href="arquitetura.html" data-page-id="arquitetura">Arquitetura 3D</a><a href="modulos.html" data-page-id="modulos">Módulos</a><a href="metricas.html" data-page-id="metricas">Métricas</a><a href="glossario.html" data-page-id="glossario">Glossário</a><a href="deck.html" data-page-id="deck">Deck</a>
+        </nav>
+        <div class="reversa-doc-toolbar">
+            <button type="button" class="theme-toggle" aria-label="Alternar tema">
+                <span class="theme-toggle-label">Tema</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="reversa-doc-main" role="main">
+        <div class="reversa-doc-payload">
+            <h1 class="reversa-doc-title">Feature: scanner-codigos</h1>
+            
+<article class="reversa-doc-feature">
+  <section class="reversa-doc-feature-tldr">
+    <h2>TL;DR</h2>
+    <p><strong>scanner-codigos</strong> &middot; 9 requisito(s) funcional(is). Fonte: <code>_reversa_sdd/scanner-codigos/</code>.</p>
+  </section>
+  <section class="reversa-doc-feature-accordion">
+    <details open><summary>Requisitos</summary><div data-section="requirements"><h2>Visão Geral</h2><p>Captura códigos de barras por três rotas — câmera contínua (<code>BarcodeDetector</code> + <code>getUserMedia</code>), foto de arquivo (ZXing-WASM via CDN) e scanner nativo Android (ponte <code>ViaNativeScanner</code>) — com fallback para digitação manual. 🟢</p><h2>Responsabilidades</h2><ul><li>Detectar suporte do dispositivo e escolher a rota de leitura. 🟢</li><li>Abrir câmera, ler por frames, oferecer flash e modos single/multi. 🟢</li><li>Decodificar fotos com ZXing-WASM (carregado sob demanda). 🟢</li><li>Integrar com o scanner nativo do APK via callback. 🟢</li><li>Fornecer entrada manual como último recurso. 🟢</li></ul><h2>Regras de Negócio</h2><ul><li>Se <code>window.AndroidScanner</code>/<code>ViaNativeScanner</code> existe, usar o scanner nativo (e pular o service worker). 🟢</li><li>Sem <code>BarcodeDetector</code>, cair para foto (ZXing) ou digitação manual. 🟢</li><li>ZXing-WASM 2.0.0 carregado de <code>jsdelivr</code> com fallback <code>unpkg</code>, timeout de 10s por URL. 🟢</li><li>Leitura contínua: um código só é aceito como novo se diferir do último ou após 4 frames sem leitura. 🟢</li><li>Modo <code>multi</code> acumula leituras; <code>single</code> encerra no primeiro código. 🟢</li><li>Câmera exige contexto seguro (HTTPS); <code>facingMode: environment</code>. 🟢</li><li>Flash só quando a track expõe <code>torch</code>. 🟢</li><li>Para uso <strong>offline</strong>, a leitura por foto/câmera deve ter bibliotecas empacotadas: "Boletos-desc-br" (código de barras de boleto), JsQR (QR/GTIN) e, se necessário, uma específica para a chave DANFE da NF-e. 🟢 <em>(revisão Q12)</em></li><li>O botão <strong>[ESCANEAR]</strong> e a opção <strong>[FOTO]</strong> devem <strong>ambos</strong> existir — diferencial de cobertura entre aparelhos novos e antigos. 🟢 <em>(revisão Q12)</em></li><li>Fotos capturadas para leitura devem ir para uma <strong>pasta temporária</strong>, para não sobrecarregar a galeria do aparelho. 🟢 <em>(revisão Q12)</em></li></ul><h2>Requisitos Funcionais</h2><table><thead><tr><th>ID</th><th>Requisito</th><th>Prioridade</th><th>Critério de Aceite</th></tr></thead><tbody><tr><td>RF-01</td><td>Detectar rota de leitura disponível</td><td>Must</td><td>Usa nativo &gt; BarcodeDetector &gt; foto/manual</td></tr><tr><td>RF-02</td><td>Ler por câmera contínua</td><td>Must</td><td>Código detectado é entregue ao callback</td></tr><tr><td>RF-03</td><td>Modo single e multi</td><td>Should</td><td>Single encerra; multi acumula</td></tr><tr><td>RF-04</td><td>Alternar flash</td><td>Could</td><td>Botão altera o torch da track</td></tr><tr><td>RF-05</td><td>Decodificar foto (ZXing)</td><td>Should</td><td>Foto válida retorna dígitos</td></tr><tr><td>RF-06</td><td>Entrada manual</td><td>Must</td><td>Usuário digita/cola e aplica</td></tr><tr><td>RF-07</td><td>Integração nativa (APK)</td><td>Should</td><td><code>onScan</code> entrega valor ao app</td></tr><tr><td>RF-08</td><td>Leitura offline (libs empacotadas: Boletos-desc-br, JsQR, DANFE)</td><td>Must</td><td>Leitura por foto/câmera funciona sem rede <em>(Q12)</em></td></tr><tr><td>RF-09</td><td>Manter ESCANEAR + FOTO e pasta temporária de fotos</td><td>Must</td><td>Ambas as rotas presentes; fotos não vão à galeria <em>(Q12)</em></td></tr></tbody></table><h2>Requisitos Não Funcionais</h2><table><thead><tr><th>Tipo</th><th>Requisito inferido</th><th>Evidência no código</th><th>Confiança</th></tr></thead><tbody><tr><td>Performance</td><td>Detecção por <code>requestAnimationFrame</code> com flag <code>busy</code></td><td><code>HTML/index.html:2432-2472</code></td><td>🟢</td></tr><tr><td>Disponibilidade</td><td>Fallback de CDN (jsdelivr→unpkg) + timeout 10s</td><td><code>HTML/index.html:2178-2201</code></td><td>🟢</td></tr><tr><td>Segurança</td><td>Exige contexto seguro para câmera</td><td><code>HTML/index.html:2358-2361</code></td><td>🟢</td></tr><tr><td>Resiliência</td><td>Try/catch no loop; retoma frame em erro</td><td><code>HTML/index.html:2468-2471</code></td><td>🟢</td></tr></tbody></table><h2>Critérios de Aceitação</h2><pre><code>Dado um dispositivo com BarcodeDetector e HTTPS
+Quando abro o scanner
+Então a câmera inicia e códigos são lidos em tempo real
+
+Dado o modo multi ativo
+Quando leio vários produtos
+Então cada leitura é acumulada sem fechar o scanner
+
+Dado o mesmo código repetido no enquadramento
+Quando leio
+Então só conta uma vez até 4 frames sem leitura
+
+Dado um dispositivo sem BarcodeDetector
+Quando abro o scanner
+Então cai para foto (ZXing) ou digitação manual
+
+Dado que uso o app dentro do APK
+Quando aciono o scanner
+Então o scanner nativo é usado via ViaNativeScanner</code></pre><h2>Prioridade (MoSCoW)</h2><table><thead><tr><th>Requisito</th><th>MoSCoW</th><th>Justificativa</th></tr></thead><tbody><tr><td>Câmera contínua</td><td>Must</td><td>Rota principal</td></tr><tr><td>Fallback manual</td><td>Must</td><td>Garante funcionamento sempre</td></tr><tr><td>Nativo (APK)</td><td>Should</td><td>Melhor experiência no APK</td></tr><tr><td>Foto (ZXing)</td><td>Should</td><td>Cobre navegadores sem detector</td></tr><tr><td>Flash</td><td>Could</td><td>Conveniência</td></tr></tbody></table><h2>Rastreabilidade de Código</h2><table><thead><tr><th>Arquivo</th><th>Função / Classe</th><th>Cobertura</th></tr></thead><tbody><tr><td><code>HTML/index.html</code></td><td><code>carregarZXing</code> (2174), <code>decodificarFotoBarcode</code> (2207), <code>abrirFotoGenerica</code> (2223)</td><td>🟢</td></tr><tr><td><code>HTML/index.html</code></td><td><code>_scanner</code> (2270), <code>ViaNativeScanner</code> (2279), <code>pararScanner</code> (2298)</td><td>🟢</td></tr><tr><td><code>HTML/index.html</code></td><td><code>formatosScannerDisponiveis</code> (2319), <code>abrirScannerGenerico</code> (2331), <code>iniciarScanner</code> (2386)</td><td>🟢</td></tr><tr><td><code>HTML/index.html</code></td><td><code>processarFrameScanner</code> (2432), <code>alternarFlashScanner</code> (2473)</td><td>🟢</td></tr><tr><td><code>HTML/index.html</code></td><td><code>ACOES['abrir-scanner']</code> (3922) … <code>ACOES['scan-flash']</code> (3903)</td><td>🟢</td></tr></tbody></table></div></details>
+    <details><summary>Design</summary><div data-section="design"><h2>Interface</h2><table><thead><tr><th>Símbolo</th><th>Assinatura</th><th>Retorno</th><th>Observação</th></tr></thead><tbody><tr><td><code>carregarZXing</code></td><td><code>()</code></td><td><code>Promise&lt;module&gt;</code></td><td>Cache em <code>_zxingLoader</code>; fallback CDN</td></tr><tr><td><code>decodificarFotoBarcode</code></td><td><code>(file, formats)</code></td><td>`Promise&lt;string\</td><td>null&gt;`</td><td><code>readBarcodes</code> tryHarder</td></tr><tr><td><code>abrirFotoGenerica</code></td><td><code>(opts)</code></td><td><code>void</code></td><td>Drawer de foto + aplicação</td></tr><tr><td><code>formatosScannerDisponiveis</code></td><td><code>(formats)</code></td><td>`Promise&lt;string[]\</td><td>null&gt;`</td><td>Filtra por suporte do detector</td></tr><tr><td><code>iniciarScanner</code></td><td><code>(formats, opts)</code></td><td><code>void</code></td><td>Abre câmera e loop</td></tr><tr><td><code>processarFrameScanner</code></td><td><code>()</code></td><td><code>void</code></td><td>Detecção por frame</td></tr><tr><td><code>pararScanner</code></td><td><code>()</code></td><td><code>void</code></td><td>Encerra stream/loop</td></tr><tr><td><code>alternarFlashScanner</code></td><td><code>()</code></td><td><code>void</code></td><td>Torch da track</td></tr><tr><td><code>window.ViaNativeScanner.onScan</code></td><td><code>(value, format, multiple)</code></td><td><code>void</code></td><td>Callback nativo</td></tr></tbody></table><h2>Fluxo Principal</h2><ol><li><code>ACOES['abrir-scanner']</code> (3922) / <code>abrir-foto</code> (3933) selecionam a rota.</li><li>Se nativo: preenche <code>_scanner.nativeOptions</code> e aciona a ponte; <code>onScan</code> (2280) entrega o valor.</li><li>Se navegador: <code>formatosScannerDisponiveis</code> (2319) verifica suporte; <code>iniciarScanner</code> (2386) abre câmera.</li><li><code>getUserMedia({video:{facingMode:'environment'}})</code> (2399) → stream → <code>processarFrameScanner</code> (2432).</li><li>Loop: <code>obterLeiturasFrame</code> (2424) → trata novo código (beep + callback) → reagenda frame.</li><li>Single: <code>pararScanner</code> + <code>fecharDrawer</code> + <code>onDetect</code>. Multi: <code>onMultiDetect</code> + contador.</li><li><code>scan-finalizar</code> (3886) / <code>scan-mode-single</code> (3887) / <code>scan-mode-multi</code> (3894) / <code>scan-flash</code> (3903).</li></ol><h2>Fluxos Alternativos</h2><ul><li><strong>Sem BarcodeDetector:</strong> <code>abrirFotoGenerica</code> (2223) ou digitação manual.</li><li><strong>CDN indisponível:</strong> <code>carregarZXing</code> rejeita; <code>decodificarFotoBarcode</code> resolve <code>null</code>.</li><li><strong>Permissão de câmera negada:</strong> erro em <code>getUserMedia</code>; toast + fallback.</li><li><strong>Flash indisponível:</strong> toast informativo.</li></ul><h2>Dependências</h2><ul><li><strong>CDN</strong> (<code>jsdelivr</code>/<code>unpkg</code>) — ZXing-WASM 2.0.0.</li><li><strong>Coletas/Notas</strong> — consumidores da leitura.</li><li><strong>Áudio</strong> (<code>audioBeep</code>) — feedback de leitura.</li></ul><h2>Decisões de Design Identificadas</h2><table><thead><tr><th>Decisão</th><th>Evidência no código</th><th>Confiança</th></tr></thead><tbody><tr><td>Três rotas com fallback em cascata (ver ADR 003)</td><td>2174-2472</td><td>🟢</td></tr><tr><td>ZXing assíncrono via injeção de <code>&lt;script&gt;</code> com fallback</td><td>2177-2205</td><td>🟢</td></tr><tr><td>Debounce de re-leitura por contagem de frames</td><td>2444-2449</td><td>🟢</td></tr><tr><td>Callback nativo via <code>window.ViaNativeScanner</code></td><td>2279-2296</td><td>🟢</td></tr></tbody></table><h2>Estado Interno</h2><p><code>_scanner</code> (não persistido): <code>stream</code>, <code>raf</code>, <code>detector</code>, <code>onDetect</code>, <code>onMultiDetect</code>, <code>formats</code>, <code>multi</code>, <code>busy</code>, <code>lastValue</code>, <code>noReadFrames</code>, <code>count</code>, <code>flash</code>, <code>nativeOptions</code>. <code>_zxingLoader</code> cacheia o módulo.</p><h2>Observabilidade</h2><ul><li><code>atualizarPainelScanner</code> (2428) exibe últimas leituras/contagem.</li><li><code>audioBeep('bip')</code> a cada código novo.</li><li>Sem telemetria.</li></ul><h2>Riscos e Lacunas</h2><ul><li>🟡 A leitura por foto deve usar libs <strong>empacotadas</strong> (Boletos-desc-br, JsQR, DANFE) para funcionar offline — resolve a antiga lacuna do ZXing/CDN (revisão Q12).</li><li>🟡 Formatos suportados variam por dispositivo.</li><li>🟡 Sem tratamento de rotação/orientação do vídeo.</li></ul></div></details>
+    <details><summary>Tasks</summary><div data-section="tasks"><h2>Pré-requisitos</h2><ul><li>[ ] Consumidores definidos (coletas/notas) para os callbacks</li><li>[ ] <code>audioBeep</code> disponível</li><li>[ ] Contexto HTTPS para câmera</li></ul><h2>Tarefas</h2><ul><li>[ ] T-01, Implementar <code>carregarZXing</code> com fallback de CDN</li><li>Origem no legado: <code>HTML/index.html:2174-2206</code></li><li>Critério de pronto: carrega módulo; tenta jsdelivr → unpkg; timeout 10s</li><li>Confiança: 🟢</li></ul><ul><li>[ ] T-02, Implementar <code>decodificarFotoBarcode</code></li><li>Origem no legado: <code>HTML/index.html:2207-2218</code></li><li>Critério de pronto: retorna texto ou null</li><li>Confiança: 🟢</li></ul><ul><li>[ ] T-03, Implementar <code>abrirFotoGenerica</code></li><li>Origem no legado: <code>HTML/index.html:2223-2268</code></li><li>Critério de pronto: foto lida preenche campo; manual disponível</li><li>Confiança: 🟢</li></ul><ul><li>[ ] T-04, Implementar ponte nativa <code>window.ViaNativeScanner</code></li><li>Origem no legado: <code>HTML/index.html:2279-2296</code></li><li>Critério de pronto: <code>onScan</code>/<code>onClosed</code>/<code>onError</code> tratados</li><li>Confiança: 🟢</li></ul><ul><li>[ ] T-05, Implementar <code>formatosScannerDisponiveis</code></li><li>Origem no legado: <code>HTML/index.html:2319-2330</code></li><li>Critério de pronto: filtra formatos suportados</li><li>Confiança: 🟢</li></ul><ul><li>[ ] T-06, Implementar <code>iniciarScanner</code> + <code>pararScanner</code></li><li>Origem no legado: <code>HTML/index.html:2298-2423</code></li><li>Critério de pronto: abre/encerra câmera; aplica constraints</li><li>Confiança: 🟢</li></ul><ul><li>[ ] T-07, Implementar loop <code>processarFrameScanner</code> + debounce</li><li>Origem no legado: <code>HTML/index.html:2424-2472</code></li><li>Critério de pronto: novo código após 4 frames sem leitura; <code>busy</code> serializa</li><li>Confiança: 🟢</li></ul><ul><li>[ ] T-08, Implementar <code>alternarFlashScanner</code></li><li>Origem no legado: <code>HTML/index.html:2473-2483</code></li><li>Critério de pronto: torch alterna quando suportado</li><li>Confiança: 🟢</li></ul><ul><li>[ ] T-09, Integrar modos single/multi e painel de leitura</li><li>Origem no legado: <code>HTML/index.html:3886-3902, 2428-2431</code></li><li>Critério de pronto: single encerra; multi acumula e conta</li><li>Confiança: 🟢</li></ul><h2>Tarefas de Teste</h2><ul><li>[ ] TT-01, Câmera contínua entrega código (single)</li><li>[ ] TT-02, Multi acumula e finaliza</li><li>[ ] TT-03, Mesmo código não reincrementa antes de 4 frames</li><li>[ ] TT-04, Sem BarcodeDetector cai para foto/manual</li><li>[ ] TT-05, Falha de CDN não quebra o fluxo (fallback manual)</li><li>[ ] TT-06, Ponte nativa entrega valor em WebView</li></ul><h2>Tarefas de Migração de Dados (se aplicável)</h2><ul><li>n/a (o scanner não persiste estado)</li></ul><h2>Ordem Sugerida</h2><ol><li>T-04 (ponte nativa, independente)</li><li>T-01..T-03 (foto/ZXing)</li><li>T-05..T-09 (câmera contínua e modos)</li></ol><h2>Lacunas Pendentes (🔴)</h2><ul><li>Cachear ZXing para uso offline?</li><li>Suporte a orientação/rotação de vídeo?</li></ul></div></details>
+  </section>
+</article>
+        </div>
+    </main>
+
+    <aside class="reversa-doc-sidebar" aria-label="Controles" data-page="feature-scanner-codigos">
+        
+    </aside>
+
+    <footer class="reversa-doc-footer">
+        <span class="reversa-doc-footer-text">
+            Gerado por Reversa em <time datetime="2026-11-29T01:23:21.361Z">28/11/2026, 22:23:21</time>
+        </span>
+        <span class="reversa-doc-footer-sep" aria-hidden="true">·</span>
+        <a href="../_reversa_sdd/scanner-codigos/requirements.md" class="reversa-doc-source-link">Fonte em markdown</a>
+    </footer>
+
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/nav.js"></script>
+    <script src="assets/js/sidebar.js"></script>
+    
+</body>
+</html>

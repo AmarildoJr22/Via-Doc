@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feature: historico | Via Documentos Metro Edition</title>
+
+    <!-- Meta-tags do Reversa para auto-discovery -->
+    <meta name="reversa-category" content="diagram">
+    <meta name="reversa-template" content="feature">
+    <meta name="reversa-source-md" content="../_reversa_sdd/historico/requirements.md">
+    <meta name="reversa-producer-agent" content="reversa-docs-storyteller">
+    <meta name="reversa-generated-at" content="2026-11-29T01:23:21.361Z">
+    <meta name="reversa-schema-version" content="1">
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/pages.css">
+    
+</head>
+<body data-style="sober" data-page="feature-historico">
+
+    <header class="reversa-doc-header">
+        <a class="reversa-doc-logo" href="index.html" aria-label="Início">
+            <span class="seal" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Selo generativo"><rect width="64" height="64" fill="#f5f3ee"/><polygon points="13.53,10.75 41.17,5.37 59.64,26.63 50.47,53.25 22.83,58.63 4.36,37.37" fill="none" stroke="#3d4a5c" stroke-width="0.77" stroke-linejoin="round" opacity="1.00"/><polygon points="20.19,14.49 41.26,13.02 53.07,30.53 43.81,49.51 22.74,50.98 10.93,33.47" fill="none" stroke="#7c8a99" stroke-width="1.08" stroke-linejoin="round" opacity="0.85"/><polygon points="25.61,19.45 39.67,20.19 46.06,32.74 38.39,44.55 24.33,43.81 17.94,31.26" fill="none" stroke="#a06b4a" stroke-width="1.38" stroke-linejoin="round" opacity="0.70"/><circle cx="32" cy="32" r="3.84" fill="#1e2937"/></svg></span>
+            <span class="project-name">Via Documentos Metro Edition</span>
+        </a>
+        <nav class="reversa-doc-nav" aria-label="Seções da documentação">
+            <a href="index.html" data-page-id="index">Visão geral</a><a href="arquitetura.html" data-page-id="arquitetura">Arquitetura 3D</a><a href="modulos.html" data-page-id="modulos">Módulos</a><a href="metricas.html" data-page-id="metricas">Métricas</a><a href="glossario.html" data-page-id="glossario">Glossário</a><a href="deck.html" data-page-id="deck">Deck</a>
+        </nav>
+        <div class="reversa-doc-toolbar">
+            <button type="button" class="theme-toggle" aria-label="Alternar tema">
+                <span class="theme-toggle-label">Tema</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="reversa-doc-main" role="main">
+        <div class="reversa-doc-payload">
+            <h1 class="reversa-doc-title">Feature: historico</h1>
+            
+<article class="reversa-doc-feature">
+  <section class="reversa-doc-feature-tldr">
+    <h2>TL;DR</h2>
+    <p><strong>historico</strong> &middot; 10 requisito(s) funcional(is). Fonte: <code>_reversa_sdd/historico/</code>.</p>
+  </section>
+  <section class="reversa-doc-feature-accordion">
+    <details open><summary>Requisitos</summary><div data-section="requirements"><h2>Visão Geral</h2><p>Tela somente-leitura que lista as coletas salvas e as notas enviadas, em duas abas, com contadores e ações de cópia. É a memória operacional local do aparelho. 🟢</p><h2>Responsabilidades</h2><ul><li>Listar coletas salvas (tipo, fornecedor, data, produtos, unidades, linhas, arquivo). 🟢</li><li>Listar notas enviadas (NF-e, fornecedor, data, valor, parcelas, chave) e copiar a chave. 🟢</li><li>Alternar entre abas Coletas/Notas com contadores. 🟢</li><li>Exibir os 30 registros mais recentes por aba. 🟢</li></ul><h2>Regras de Negócio</h2><ul><li>O histórico é <strong>editável</strong> pelo usuário: registros podem ser <strong>excluídos</strong>. 🟢 <em>(revisão Q9 — antes era somente-leitura)</em></li><li>Deve haver <strong>exportação/backup</strong> do histórico completo. 🟢 <em>(revisão Q10)</em></li><li>Exibe no máximo 30 registros por aba, do mais recente para o mais antigo (<code>reverse().slice(0,30)</code>). 🟢</li><li>Coleta salva: <code>{protocolo, data, tipo, fornecedor, arquivoNome, linhas, produtos, unidades, itens[]}</code>. 🟢</li><li>Nota salva: <code>{numero, serie, fornecedor, valor, parcelas, chave, data}</code>. 🟢</li><li>A aba ativa persiste em <code>state.historicoAba</code>. 🟢</li><li><strong>Escopo de sincronização (revisão Q16):</strong> inicialmente <strong>sem</strong> sincronização entre aparelhos/filiais; o foco atual é um app 100% funcional e, se possível, offline. Sincronização com dashboard administrativo/gerencial é evolução futura. 🟢</li><li>Deve haver <strong>busca/filtro</strong> (data, tipo, fornecedor) e <strong>trilha de auditoria com o autor</strong> (operador) de cada registro. 🟢 <em>(revisão Q11)</em></li><li><strong>Restrição (Q11):</strong> busca/filtro e auditoria só entram se <strong>não aumentarem significativamente o tamanho do app nem o consumo de memória</strong> — implementação leve, sobre os dados já carregados. 🟢</li></ul><h2>Requisitos Funcionais</h2><table><thead><tr><th>ID</th><th>Requisito</th><th>Prioridade</th><th>Critério de Aceite</th></tr></thead><tbody><tr><td>RF-01</td><td>Abrir histórico</td><td>Must</td><td>Tela com abas Coletas/Notas</td></tr><tr><td>RF-02</td><td>Listar coletas salvas</td><td>Must</td><td>Cards com resumo e contadores</td></tr><tr><td>RF-03</td><td>Listar notas salvas</td><td>Must</td><td>Cards com NF-e, fornecedor, valor</td></tr><tr><td>RF-04</td><td>Copiar chave da nota</td><td>Should</td><td>Chave na área de transferência</td></tr><tr><td>RF-05</td><td>Alternar abas</td><td>Should</td><td>Aba ativa persiste</td></tr><tr><td>RF-06</td><td>Estado vazio</td><td>Should</td><td>Mensagem quando não há registros</td></tr><tr><td>RF-07</td><td>Excluir registro do histórico</td><td>Should</td><td>Registro removido após confirmação <em>(Q9)</em></td></tr><tr><td>RF-08</td><td>Exportar/backup do histórico completo</td><td>Must</td><td>Gerar arquivo com todos os registros <em>(Q10)</em></td></tr><tr><td>RF-09</td><td>Busca/filtro (data, tipo, fornecedor)</td><td>Should</td><td>Lista filtra em tempo real <em>(Q11)</em></td></tr><tr><td>RF-10</td><td>Trilha de auditoria (autor do registro)</td><td>Should</td><td>Cada registro guarda o operador que o criou <em>(Q11)</em></td></tr></tbody></table><h2>Requisitos Não Funcionais</h2><table><thead><tr><th>Tipo</th><th>Requisito inferido</th><th>Evidência no código</th><th>Confiança</th></tr></thead><tbody><tr><td>Performance</td><td>Exibe no máximo 30 por aba</td><td><code>HTML/index.html:3336,3344</code></td><td>🟢</td></tr><tr><td>Performance</td><td>Busca/filtro e auditoria <strong>sem</strong> aumento relevante de tamanho/memória (restrição Q11)</td><td><code>HTML/index.html:3326-3353</code></td><td>🟢</td></tr><tr><td>Integridade</td><td>Histórico passa a ser editável (exclusão permitida — Q9)</td><td><code>HTML/index.html:3326-3353</code></td><td>🟢</td></tr><tr><td>Segurança</td><td>Dados locais em texto plano</td><td><code>HTML/index.html:1545</code></td><td>🟢</td></tr></tbody></table><h2>Critérios de Aceitação</h2><pre><code>Dado que salvei coletas
+Quando abro o histórico na aba Coletas
+Então vejo as coletas com tipo, data e totais
+
+Dado que enviei notas
+Quando abro a aba Notas
+Então vejo NF-e, fornecedor, valor e chave
+
+Dado uma nota exibida
+Quando clico em copiar chave
+Então a chave vai para a área de transferência
+
+Dado que não há registros
+Quando abro o histórico
+Então vejo a mensagem de vazio</code></pre><h2>Prioridade (MoSCoW)</h2><table><thead><tr><th>Requisito</th><th>MoSCoW</th><th>Justificativa</th></tr></thead><tbody><tr><td>Listar coletas/notas</td><td>Must</td><td>Consulta operacional</td></tr><tr><td>Contadores</td><td>Should</td><td>Contexto rápido</td></tr><tr><td>Copiar chave</td><td>Should</td><td>Reuso do dado</td></tr><tr><td>Cópia/edição/exclusão</td><td>Won't</td><td>Não implementado no legado</td></tr></tbody></table><h2>Rastreabilidade de Código</h2><table><thead><tr><th>Arquivo</th><th>Função / Classe</th><th>Cobertura</th></tr></thead><tbody><tr><td><code>HTML/index.html</code></td><td><code>renderHistorico</code> (3326), <code>tipoInfo</code> (1882)</td><td>🟢</td></tr><tr><td><code>HTML/index.html</code></td><td><code>ACOES['abrir-historico']</code> (3882), <code>ACOES['tab-historico']</code> (3883), <code>ACOES['copiar-chave-hist']</code> (3884)</td><td>🟢</td></tr><tr><td><code>HTML/index.html</code></td><td><code>fmtDataHora</code> (1681), <code>fmtMoeda</code> (1710)</td><td>🟢</td></tr></tbody></table></div></details>
+    <details><summary>Design</summary><div data-section="design"><h2>Interface</h2><table><thead><tr><th>Símbolo</th><th>Assinatura</th><th>Retorno</th><th>Observação</th></tr></thead><tbody><tr><td><code>renderHistorico</code></td><td><code>()</code></td><td><code>string (HTML)</code></td><td>Abas + listas</td></tr><tr><td><code>tipoInfo</code></td><td><code>(t: string)</code></td><td><code>TIPOS_ITEM[t]</code></td><td>Nome/ícone/cor do tipo</td></tr><tr><td><code>ACOES['abrir-historico']</code></td><td><code>()</code></td><td><code>void</code></td><td><code>state.tela='historico'</code></td></tr><tr><td><code>ACOES['tab-historico']</code></td><td><code>(el)</code></td><td><code>void</code></td><td>Troca aba</td></tr><tr><td><code>ACOES['copiar-chave-hist']</code></td><td><code>(el)</code></td><td><code>void</code></td><td>Copia chave da nota</td></tr></tbody></table><h2>Fluxo Principal</h2><ol><li><code>ACOES['abrir-historico']</code> (3882) → <code>state.tela='historico'</code>.</li><li><code>renderHistorico</code> (3326): abas Coletas/Notas com contadores; lista reversa limitada a 30.</li><li>Coletas: card com <code>tipoInfo(c.tipo).nome</code>, fornecedor, <code>fmtDataHora(c.data)</code>, produtos/unidades/linhas, <code>arquivoNome</code>.</li><li>Notas: card com número/série, fornecedor, <code>fmtDataHora</code>, <code>fmtMoeda(valor)</code>, parcelas, chave + botão copiar.</li><li><code>tab-historico</code> (3883) persiste <code>historicoAba</code>; <code>copiar-chave-hist</code> (3884) copia.</li></ol><h2>Fluxos Alternativos</h2><ul><li><strong>Sem registros:</strong> "Nenhuma coleta salva." / "Nenhuma nota enviada." (3335, 3343).</li><li><strong>Mais de 30 por aba:</strong> exibe apenas os 30 mais recentes.</li></ul><h2>Dependências</h2><ul><li><strong>Persistência</strong> — <code>coletasSalvas</code>, <code>notasSalvas</code>.</li><li><strong>Domínio/Formatação</strong> — <code>tipoInfo</code>, <code>fmtDataHora</code>, <code>fmtMoeda</code>.</li><li><strong>Clipboard</strong> — <code>copiarTexto</code>.</li></ul><h2>Decisões de Design Identificadas</h2><table><thead><tr><th>Decisão</th><th>Evidência no código</th><th>Confiança</th></tr></thead><tbody><tr><td>Histórico passa a permitir exclusão e exportação (Q9/Q10)</td><td>3326-3353 (legado era somente-leitura)</td><td>🟢</td></tr><tr><td>Limite de exibição 30 por aba</td><td>3336, 3344</td><td>🟢</td></tr><tr><td>Snapshot completo dos itens na coleta salva</td><td>3697</td><td>🟢</td></tr><tr><td>Nota salva com campos derivados da chave</td><td>3580-3606</td><td>🟢</td></tr></tbody></table><h2>Estado Interno</h2><p><code>state.coletasSalvas[]</code>, <code>state.notasSalvas[]</code>, <code>state.historicoAba</code>.</p><h2>Observabilidade</h2><ul><li>Sem logs; ações refletem direto na lista.</li></ul><h2>Riscos e Lacunas</h2><ul><li>✅ Exportação/backup do histórico completo passa a existir (revisão Q10).</li><li>✅ Exclusão de registros passa a ser permitida (revisão Q9).</li><li>🟡 Sem trilha de auditoria (quem/quando além de <code>data</code>) — resolvido na revisão Q11: guardar <strong>autor</strong> (operador) no registro, de forma leve.</li></ul><h2>Design da busca/auditoria (revisão Q11)</h2><p>Para respeitar a restrição de pegada (Q11):</p><ul><li><strong>Autor:</strong> adicionar apenas um campo curto <code>autor</code> (nome/ID do operador ativo) ao registro salvo — custo desprezível de armazenamento.</li><li><strong>Busca/filtro:</strong> operar em memória sobre <code>coletasSalvas</code>/<code>notasSalvas</code> já carregados (que a tela já percorre); sem índice persistido nem estrutura extra.</li><li><strong>Sem novos assets/dependências</strong> — a busca reaproveita o padrão de <code>input</code> + re-render do catálogo (<code>renderCatalogo</code>). Assim não há aumento relevante de tamanho do app nem de memória.</li></ul></div></details>
+    <details><summary>Tasks</summary><div data-section="tasks"><h2>Pré-requisitos</h2><ul><li>[ ] <code>coletasSalvas</code>/<code>notasSalvas</code> populados pelos fluxos de coleta/nota</li><li>[ ] Formatadores e <code>copiarTexto</code> disponíveis</li></ul><h2>Tarefas</h2><ul><li>[ ] T-01, Modelar registros salvos (coleta e nota)</li><li>Origem no legado: <code>HTML/index.html:3697, 3580-3606</code></li><li>Critério de pronto: campos <code>protocolo/data/tipo/...</code> e <code>numero/serie/valor/chave/...</code></li><li>Confiança: 🟢</li></ul><ul><li>[ ] T-02, Implementar <code>renderHistorico</code> com abas</li><li>Origem no legado: <code>HTML/index.html:3326-3353</code></li><li>Critério de pronto: abas com contadores; lista reversa limitada a 30</li><li>Confiança: 🟢</li></ul><ul><li>[ ] T-03, Implementar cards de coleta e nota</li><li>Origem no legado: <code>HTML/index.html:3336-3349</code></li><li>Critério de pronto: campos exibidos corretamente</li><li>Confiança: 🟢</li></ul><ul><li>[ ] T-04, Implementar troca de aba e cópia de chave</li><li>Origem no legado: <code>HTML/index.html:3883-3884</code></li><li>Critério de pronto: aba persiste; chave copiada</li><li>Confiança: 🟢</li></ul><ul><li>[ ] T-05, Implementar estados vazios</li><li>Origem no legado: <code>HTML/index.html:3335, 3343</code></li><li>Critério de pronto: mensagens exibidas quando não há registros</li><li>Confiança: 🟢</li></ul><ul><li>[ ] T-06, Implementar exclusão de registro (com confirmação)</li><li>Origem no legado: n/a (nova função — revisão Q9)</li><li>Critério de pronto: registro removido de <code>coletasSalvas</code>/<code>notasSalvas</code> após confirmação</li><li>Confiança: 🟢</li></ul><ul><li>[ ] T-07, Implementar exportação/backup do histórico completo</li><li>Origem no legado: n/a (nova função — revisão Q10); reusar <code>baixarArquivo</code></li><li>Critério de pronto: arquivo com todos os registros é gerado</li><li>Confiança: 🟢</li></ul><ul><li>[ ] T-08, Implementar busca/filtro (data, tipo, fornecedor)</li><li>Origem no legado: n/a (nova função — revisão Q11); reusar o padrão de busca do catálogo</li><li>Critério de pronto: filtra em memória sem novos assets; sem impacto relevante de tamanho/memória</li><li>Confiança: 🟢</li></ul><ul><li>[ ] T-09, Guardar autor (operador) em cada registro salvo</li><li>Origem no legado: n/a (nova função — revisão Q11); campo <code>autor</code> no objeto salvo</li><li>Critério de pronto: registro exibe o autor; custo de armazenamento desprezível</li><li>Confiança: 🟢</li></ul><h2>Tarefas de Teste</h2><ul><li>[ ] TT-01, Salvar coleta e vê-la no histórico</li><li>[ ] TT-02, Enviar nota e vê-la na aba Notas</li><li>[ ] TT-03, Contadores corretos</li><li>[ ] TT-04, Copiar chave funciona</li><li>[ ] TT-05, Estado vazio exibe mensagem</li></ul><h2>Tarefas de Migração de Dados (se aplicável)</h2><ul><li>[ ] TM-01, Garantir <code>coletasSalvas</code>/<code>notasSalvas</code> na migração v10/v11→v12</li><li>Origem no legado: <code>HTML/index.html:1590-1602</code></li></ul><h2>Ordem Sugerida</h2><ol><li>T-01 (modelo)</li><li>T-02..T-03 (render)</li><li>T-04..T-05 (interações e vazio)</li></ol><h2>Lacunas Pendentes (🔴)</h2><ul><li>Deve permitir exclusão, exportação ou busca no histórico?</li><li>Política de retenção além de 30?</li></ul></div></details>
+  </section>
+</article>
+        </div>
+    </main>
+
+    <aside class="reversa-doc-sidebar" aria-label="Controles" data-page="feature-historico">
+        
+    </aside>
+
+    <footer class="reversa-doc-footer">
+        <span class="reversa-doc-footer-text">
+            Gerado por Reversa em <time datetime="2026-11-29T01:23:21.361Z">28/11/2026, 22:23:21</time>
+        </span>
+        <span class="reversa-doc-footer-sep" aria-hidden="true">·</span>
+        <a href="../_reversa_sdd/historico/requirements.md" class="reversa-doc-source-link">Fonte em markdown</a>
+    </footer>
+
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/nav.js"></script>
+    <script src="assets/js/sidebar.js"></script>
+    
+</body>
+</html>

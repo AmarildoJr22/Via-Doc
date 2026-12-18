@@ -1,0 +1,224 @@
+{
+  "generated_at": "2026-11-28T00:00:00Z",
+  "modules": [
+    {
+      "name": "notas-fiscais",
+      "path": "HTML/index.html",
+      "purpose": "Wizard de 3 passos para registrar notas fiscais (chave NFe), fornecedor, valor e boletos, com validação e envio.",
+      "primary_files": ["HTML/index.html"],
+      "functions": [
+        { "name": "validarChaveNFe", "file": "HTML/index.html", "params": ["chave: string"], "returns": "boolean", "confidence": "confirmed" },
+        { "name": "extrairChaveNFe", "file": "HTML/index.html", "params": ["chave: string"], "returns": "object|null", "confidence": "confirmed" },
+        { "name": "validarCodigoBarrasBoleto", "file": "HTML/index.html", "params": ["cb: string"], "returns": "boolean", "confidence": "confirmed" },
+        { "name": "fatorParaData", "file": "HTML/index.html", "params": ["fator: string|number"], "returns": "string (ISO date)", "confidence": "confirmed" },
+        { "name": "podeIrRevisarNota", "file": "HTML/index.html", "params": [], "returns": "boolean", "confidence": "confirmed" },
+        { "name": "notaVazia", "file": "HTML/index.html", "params": [], "returns": "NotaFiscal", "confidence": "confirmed" },
+        { "name": "renderNotaChave", "file": "HTML/index.html", "params": [], "returns": "string (HTML)", "confidence": "confirmed" },
+        { "name": "renderNotaDados", "file": "HTML/index.html", "params": [], "returns": "string (HTML)", "confidence": "confirmed" },
+        { "name": "renderNotaRevisar", "file": "HTML/index.html", "params": [], "returns": "string (HTML)", "confidence": "confirmed" },
+        { "name": "enviarNota", "file": "HTML/index.html", "params": ["texto: string", "onDone: fn"], "returns": "void", "confidence": "confirmed" }
+      ],
+      "entities": [
+        {
+          "name": "NotaFiscal",
+          "fields": [
+            { "name": "chave", "type": "string", "required": true },
+            { "name": "fornecedor", "type": "string", "required": true },
+            { "name": "valorTotal", "type": "string", "required": true },
+            { "name": "boletos", "type": "Boleto[]", "required": true },
+            { "name": "observacao", "type": "string", "required": false }
+          ],
+          "confidence": "confirmed"
+        },
+        {
+          "name": "Boleto",
+          "fields": [
+            { "name": "linha", "type": "string", "required": true },
+            { "name": "valor", "type": "string", "required": false },
+            { "name": "vencimento", "type": "string", "required": false }
+          ],
+          "confidence": "confirmed"
+        }
+      ],
+      "business_rules": [
+        { "description": "Chave NFe deve ter 44 dígitos e DV válido por módulo 11 com pesos cíclicos 2-9.", "location": "HTML/index.html:1759", "confidence": "confirmed" },
+        { "description": "Linha digitável de boleto validada por módulo 10 (campos) e módulo 11 (DV geral) conforme FEBRABAN.", "location": "HTML/index.html:1786", "confidence": "confirmed" },
+        { "description": "Fator de vencimento do boleto conta dias a partir de 2022-05-29 (reset FEBRABAN).", "location": "HTML/index.html:1822", "confidence": "confirmed" },
+        { "description": "Só é possível revisar quando chave válida, fornecedor e valor estão preenchidos.", "location": "HTML/index.html:2874", "confidence": "confirmed" }
+      ],
+      "dependencies": ["compartilhamento", "historico-e-persistencia"],
+      "algorithms": [
+        "Validação de DV de chave NFe (módulo 11)",
+        "Validação de linha digitável de boleto (módulos 10/11)",
+        "Conversão de fator de vencimento em data"
+      ],
+      "complexity": "high"
+    },
+    {
+      "name": "coletas",
+      "path": "HTML/index.html",
+      "purpose": "Registrar coletas de estoque em três tipos (inventário, devolução, validade) com itens, lançamentos múltiplos, filtros e envio.",
+      "primary_files": ["HTML/index.html"],
+      "functions": [
+        { "name": "novaColeta", "file": "HTML/index.html", "params": ["tipo: string"], "returns": "Coleta", "confidence": "confirmed" },
+        { "name": "colecaoAtiva", "file": "HTML/index.html", "params": [], "returns": "Coleta|null", "confidence": "confirmed" },
+        { "name": "adicionarProdutoPeloScanner", "file": "HTML/index.html", "params": ["codigo: string"], "returns": "void", "confidence": "confirmed" },
+        { "name": "somaItem", "file": "HTML/index.html", "params": ["item: ItemColeta"], "returns": "number", "confidence": "confirmed" },
+        { "name": "filtrarItens", "file": "HTML/index.html", "params": ["itens: ItemColeta[]"], "returns": "ItemColeta[]", "confidence": "confirmed" },
+        { "name": "ordenarItens", "file": "HTML/index.html", "params": ["itens: ItemColeta[]"], "returns": "ItemColeta[]", "confidence": "confirmed" },
+        { "name": "renderColetaMenu", "file": "HTML/index.html", "params": [], "returns": "string (HTML)", "confidence": "confirmed" },
+        { "name": "renderColetaItens", "file": "HTML/index.html", "params": ["c: Coleta"], "returns": "string (HTML)", "confidence": "confirmed" },
+        { "name": "renderColetaRevisar", "file": "HTML/index.html", "params": ["c: Coleta"], "returns": "string (HTML)", "confidence": "confirmed" },
+        { "name": "renderColetaEnviado", "file": "HTML/index.html", "params": ["c: Coleta"], "returns": "string (HTML)", "confidence": "confirmed" }
+      ],
+      "entities": [
+        {
+          "name": "Coleta",
+          "fields": [
+            { "name": "tipo", "type": "string", "required": true },
+            { "name": "fornecedor", "type": "string", "required": false },
+            { "name": "itens", "type": "ItemColeta[]", "required": true },
+            { "name": "observacao", "type": "string", "required": false },
+            { "name": "iniciadaEm", "type": "string (ISO)", "required": true }
+          ],
+          "confidence": "confirmed"
+        },
+        {
+          "name": "ItemColeta",
+          "fields": [
+            { "name": "codigo", "type": "string", "required": true },
+            { "name": "lancamentos", "type": "Array<number|string>", "required": true }
+          ],
+          "confidence": "confirmed"
+        }
+      ],
+      "business_rules": [
+        { "description": "Existem três tipos fixos de coleta: inventario, devolucao, validade (TIPOS_ITEM).", "location": "HTML/index.html:1493", "confidence": "confirmed" },
+        { "description": "Coletas em andamento são salvas automaticamente no beforeunload se tiverem itens.", "location": "HTML/index.html:4154", "confidence": "confirmed" },
+        { "description": "Salvar a coleta no histórico limpa a coleta ativa do tipo e mantém o catálogo.", "location": "HTML/index.html:3255", "confidence": "confirmed" }
+      ],
+      "dependencies": ["catalogo-produtos", "scanner-codigos", "historico-e-persistencia"],
+      "algorithms": [
+        "Agrupamento e soma de lançamentos por item (modo soma)",
+        "Filtro textual e ordenação múltipla da lista de itens"
+      ],
+      "complexity": "high"
+    },
+    {
+      "name": "catalogo-produtos",
+      "path": "HTML/index.html",
+      "purpose": "Manter o catálogo local de produtos (EAN-13 + descrição), com seed de exemplo, importação de arquivo e busca.",
+      "primary_files": ["HTML/index.html"],
+      "functions": [
+        { "name": "catalogoExemplo", "file": "HTML/index.html", "params": [], "returns": "Produto[]", "confidence": "confirmed" },
+        { "name": "seedExemplo", "file": "HTML/index.html", "params": [], "returns": "object", "confidence": "confirmed" },
+        { "name": "importarCatalogo", "file": "HTML/index.html", "params": ["file: File"], "returns": "void", "confidence": "confirmed" },
+        { "name": "renderCatalogo", "file": "HTML/index.html", "params": [], "returns": "string (HTML)", "confidence": "confirmed" },
+        { "name": "abrirDrawerItem", "file": "HTML/index.html", "params": ["cod: string"], "returns": "void", "confidence": "confirmed" }
+      ],
+      "entities": [
+        {
+          "name": "Produto",
+          "fields": [
+            { "name": "codigo", "type": "string (13 dígitos)", "required": true },
+            { "name": "descricao", "type": "string", "required": true }
+          ],
+          "confidence": "confirmed"
+        }
+      ],
+      "business_rules": [
+        { "description": "Importação exige código EAN de 13 dígitos no início da linha (regex /^\\d{13}$/) e descrição não vazia.", "location": "HTML/index.html:4070-4073", "confidence": "confirmed" },
+        { "description": "Primeira importação substitui o catálogo de exemplo; importações seguintes fazem merge por código.", "location": "HTML/index.html:4077-4086", "confidence": "confirmed" },
+        { "description": "Arquivo de importação é lido em ISO-8859-1 (compatibilidade com sistemas legados).", "location": "HTML/index.html:4093", "confidence": "confirmed" }
+      ],
+      "dependencies": ["historico-e-persistencia"],
+      "algorithms": [
+        "Parser de linhas: slice(0,13) + trim da descrição",
+        "Merge/dedupe por mapa de código"
+      ],
+      "complexity": "medium"
+    },
+    {
+      "name": "scanner-codigos",
+      "path": "HTML/index.html",
+      "purpose": "Ler códigos de barras por câmera (BarcodeDetector), por foto (ZXing-WASM) ou por scanner nativo Android, com fallback manual.",
+      "primary_files": ["HTML/index.html"],
+      "functions": [
+        { "name": "carregarZXing", "file": "HTML/index.html", "params": [], "returns": "Promise<module>", "confidence": "confirmed" },
+        { "name": "decodificarFotoBarcode", "file": "HTML/index.html", "params": ["file: File", "formats: string[]"], "returns": "Promise<string|null>", "confidence": "confirmed" },
+        { "name": "abrirFotoGenerica", "file": "HTML/index.html", "params": ["opts: object"], "returns": "void", "confidence": "confirmed" },
+        { "name": "iniciarScanner", "file": "HTML/index.html", "params": ["formats: string[]", "opts: object"], "returns": "void", "confidence": "confirmed" },
+        { "name": "abrirScannerGenerico", "file": "HTML/index.html", "params": ["opts: object"], "returns": "void", "confidence": "confirmed" },
+        { "name": "processarFrameScanner", "file": "HTML/index.html", "params": [], "returns": "void", "confidence": "confirmed" },
+        { "name": "pararScanner", "file": "HTML/index.html", "params": [], "returns": "void", "confidence": "confirmed" },
+        { "name": "alternarFlashScanner", "file": "HTML/index.html", "params": [], "returns": "void", "confidence": "confirmed" },
+        { "name": "formatosScannerDisponiveis", "file": "HTML/index.html", "params": ["formats: string[]"], "returns": "Promise<string[]|null>", "confidence": "confirmed" }
+      ],
+      "entities": [
+        {
+          "name": "ViaNativeScanner",
+          "fields": [
+            { "name": "onScan", "type": "function(value, format, multiple)", "required": false },
+            { "name": "onClosed", "type": "function()", "required": false },
+            { "name": "onError", "type": "function(message)", "required": false }
+          ],
+          "confidence": "confirmed"
+        }
+      ],
+      "business_rules": [
+        { "description": "BarcodeDetector é usado quando disponível; caso contrário a leitura por foto via ZXing-WASM ou digitação manual.", "location": "HTML/index.html:2320, 2361", "confidence": "confirmed" },
+        { "description": "ZXing-WASM 2.0.0 é carregado de jsdelivr com fallback unpkg e timeout de 10s por URL.", "location": "HTML/index.html:2178-2201", "confidence": "confirmed" },
+        { "description": "Câmera exige contexto seguro (HTTPS ou localhost); getUserMedia é usado com facingMode environment.", "location": "HTML/index.html:2358-2424", "confidence": "confirmed" },
+        { "description": "Registro do service worker é pulado quando window.AndroidScanner existe (execução dentro do APK).", "location": "HTML/index.html:4169", "confidence": "confirmed" }
+      ],
+      "dependencies": [],
+      "algorithms": [
+        "Loop de detecção por requestAnimationFrame com controle de frames sem leitura",
+        "Acúmulo multi-leitura por formato",
+        "Carregamento assíncrono com fallback de CDN"
+      ],
+      "complexity": "high"
+    },
+    {
+      "name": "historico-e-persistencia",
+      "path": "HTML/index.html",
+      "purpose": "Persistir todo o estado em localStorage com migração de versões, histórico de coletas/notas e suporte offline via service worker.",
+      "primary_files": ["HTML/index.html", "HTML/sw.js"],
+      "functions": [
+        { "name": "estadoDefault", "file": "HTML/index.html", "params": [], "returns": "State", "confidence": "confirmed" },
+        { "name": "carregarEstado", "file": "HTML/index.html", "params": [], "returns": "State", "confidence": "confirmed" },
+        { "name": "salvarEstado", "file": "HTML/index.html", "params": [], "returns": "void", "confidence": "confirmed" },
+        { "name": "salvarImediato", "file": "HTML/index.html", "params": [], "returns": "void", "confidence": "confirmed" },
+        { "name": "renderHistorico", "file": "HTML/index.html", "params": [], "returns": "string (HTML)", "confidence": "confirmed" },
+        { "name": "mostrarPainelDeFalha", "file": "HTML/index.html", "params": ["erro: Error"], "returns": "void", "confidence": "confirmed" }
+      ],
+      "entities": [
+        {
+          "name": "State",
+          "fields": [
+            { "name": "versao", "type": "number", "required": true },
+            { "name": "tema", "type": "string", "required": true },
+            { "name": "empresa", "type": "string", "required": false },
+            { "name": "catalogo", "type": "Produto[]", "required": true },
+            { "name": "coletas", "type": "object", "required": true },
+            { "name": "coletasSalvas", "type": "Coleta[]", "required": true },
+            { "name": "notasSalvas", "type": "NotaFiscal[]", "required": true }
+          ],
+          "confidence": "confirmed"
+        }
+      ],
+      "business_rules": [
+        { "description": "Chave de persistência atual é viaDocumentos_v12, com leitura de fallback de v11 e v10.", "location": "HTML/index.html:1487, 1583-1587", "confidence": "confirmed" },
+        { "description": "Merge de estado validado campo a campo por tipo; campos inválidos herdam o default.", "location": "HTML/index.html:1590-1602", "confidence": "confirmed" },
+        { "description": "Service worker usa cache-first e só intercepta GET same-origin; falha de rede cai no index.html cacheado.", "location": "HTML/sw.js:10-24", "confidence": "confirmed" },
+        { "description": "Erro no boot mostra painel com opção de recarregar ou restaurar dados de exemplo (remove chave do storage).", "location": "HTML/index.html:4113-4130", "confidence": "confirmed" }
+      ],
+      "dependencies": ["catalogo-produtos", "coletas", "notas-fiscais"],
+      "algorithms": [
+        "Migração de schema por mesclagem tipada",
+        "Estratégia de cache offline do app shell"
+      ],
+      "complexity": "medium"
+    }
+  ]
+}

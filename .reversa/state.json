@@ -1,0 +1,106 @@
+{
+  "user_name": "Junior",
+  "chat_language": "pt-BR",
+  "doc_language": "Português",
+  "project": "Via Documentos Metro Edition",
+  "doc_level": "detalhado",
+  "phase": "concluido",
+  "completed": ["Scout", "Archaeologist", "Detective", "Architect", "Writer", "Reviewer"],
+  "current_step": null,
+  "redator_progress": {
+    "units_done": ["notas-fiscais", "coletas", "catalogo-produtos", "scanner-codigos", "compartilhamento-whatsapp", "configuracao-empresa", "historico", "pwa-offline"],
+    "files_done": [
+      "notas-fiscais (6)",
+      "coletas (6)",
+      "catalogo-produtos (4)",
+      "scanner-codigos (6)",
+      "compartilhamento-whatsapp (5)",
+      "configuracao-empresa (3)",
+      "historico (4)",
+      "pwa-offline (6)",
+      "user-stories/fluxo-nota-fiscal.md",
+      "user-stories/fluxo-coleta.md",
+      "traceability/code-spec-matrix.md"
+    ],
+    "next_unit": null
+  },
+  "checkpoints": {
+    "writer": {
+      "layout": "feature-folder",
+      "units": ["notas-fiscais", "coletas", "catalogo-produtos", "scanner-codigos", "compartilhamento-whatsapp", "configuracao-empresa", "historico", "pwa-offline"],
+      "globals": [
+        "_reversa_sdd/user-stories/fluxo-nota-fiscal.md",
+        "_reversa_sdd/user-stories/fluxo-coleta.md",
+        "_reversa_sdd/traceability/code-spec-matrix.md"
+      ],
+      "contracts_doc": "não aplicável (sem contrato HTTP)"
+    },
+    "reviewer": {
+      "units_reviewed": 8,
+      "cross_review_engine": null,
+      "cross_review_reason": "ferramentas codex:* indisponíveis",
+      "questions": 17,
+      "questions_answered": 17,
+      "questions_pending": 0,
+      "gaps": { "critico": 5, "moderado": 6, "cosmetico": 4, "resolvidas": 8, "parciais": 4, "abertas": 3 },
+      "confidence_pct": 91.5,
+      "reclassifications": 17,
+      "artifacts": [
+        "_reversa_sdd/confidence-report.md",
+        "_reversa_sdd/questions.md",
+        "_reversa_sdd/gaps.md"
+      ]
+    },
+    "archaeologist": {
+      "modules_analyzed": ["notas-fiscais", "coletas", "catalogo-produtos", "scanner-codigos", "historico-e-persistencia"],
+      "artifacts": [
+        "_reversa_sdd/code-analysis.md",
+        "_reversa_sdd/data-dictionary.md",
+        "_reversa_sdd/flowcharts/notas-fiscais.md",
+        "_reversa_sdd/flowcharts/coletas.md",
+        "_reversa_sdd/flowcharts/catalogo-produtos.md",
+        "_reversa_sdd/flowcharts/scanner-codigos.md",
+        "_reversa_sdd/flowcharts/historico-e-persistencia.md",
+        "_reversa_sdd/flowcharts/notas-fiscais-validarChaveNFe.md",
+        "_reversa_sdd/flowcharts/notas-fiscais-validarCodigoBarrasBoleto.md",
+        "_reversa_sdd/flowcharts/scanner-codigos-processarFrameScanner.md",
+        ".reversa/context/modules.json"
+      ]
+    },
+    "detective": {
+      "business_rules_count": 43,
+      "adrs": [
+        "001-single-file-html",
+        "002-localstorage-sem-backend",
+        "003-scanner-triplo-fallback",
+        "004-envio-web-share-whatsapp",
+        "005-pwa-offline-cache-first",
+        "006-tema-metro-windows-phone"
+      ],
+      "gaps": ["L-1 sem git", "L-2 sem testes", "L-3 sem RBAC", "L-4 dados presos", "L-5 ZXing offline", "L-6 empresas fixas", "L-7 limite 30 coletas", "L-8 versionamento"],
+      "artifacts": [
+        "_reversa_sdd/domain.md",
+        "_reversa_sdd/state-machines.md",
+        "_reversa_sdd/permissions.md",
+        "_reversa_sdd/adrs/001-single-file-html.md",
+        "_reversa_sdd/adrs/002-localstorage-sem-backend.md",
+        "_reversa_sdd/adrs/003-scanner-triplo-fallback.md",
+        "_reversa_sdd/adrs/004-envio-web-share-whatsapp.md",
+        "_reversa_sdd/adrs/005-pwa-offline-cache-first.md",
+        "_reversa_sdd/adrs/006-tema-metro-windows-phone.md"
+      ]
+    },
+    "architect": {
+      "artifacts": [
+        "_reversa_sdd/architecture.md",
+        "_reversa_sdd/c4-context.md",
+        "_reversa_sdd/c4-containers.md",
+        "_reversa_sdd/c4-components.md",
+        "_reversa_sdd/erd-complete.md",
+        "_reversa_sdd/traceability/spec-impact-matrix.md"
+      ],
+      "technical_debts": ["D-1 single-file", "D-2 sem testes", "D-3 innerHTML", "D-4 estado global", "D-5 ZXing CDN", "D-6 sem backup", "D-7 empresas hardcoded", "D-8 sem RBAC", "D-9 undo 1 nível", "D-10 limite 30 coletas"],
+      "deployment_doc": "não gerado (sem Dockerfile/compose/cloud)"
+    }
+  }
+}

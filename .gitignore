@@ -1,0 +1,23 @@
+# Segredos e chaves: NUNCA subir
+licenca/chave-privada.pem
+*.pem
+*.key
+*.jks
+*.keystore
+
+# Artefatos de build
+HTML/apk-wrapper/build/
+HTML/apk-wrapper/assets/
+
+# APKs entregues: publique em GitHub Releases, não no repositório
+*.apk
+*.aab
+
+# Ruído do sistema e de editores
+Thumbs.db
+desktop.ini
+.DS_Store
+*.log
+*.tmp
+*.bak
+~$*

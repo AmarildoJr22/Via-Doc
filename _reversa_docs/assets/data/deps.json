@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-29T01:16:07.267Z",
+  "nodes": [
+    {
+      "id": "notas-fiscais",
+      "weight": 9,
+      "complexity": "high",
+      "score": 3,
+      "inCycle": true
+    },
+    {
+      "id": "coletas",
+      "weight": 16,
+      "complexity": "high",
+      "score": 3,
+      "inCycle": true
+    },
+    {
+      "id": "catalogo-produtos",
+      "weight": 8,
+      "complexity": "medium",
+      "score": 2,
+      "inCycle": true
+    },
+    {
+      "id": "scanner-codigos",
+      "weight": 9,
+      "complexity": "high",
+      "score": 3,
+      "inCycle": false
+    },
+    {
+      "id": "compartilhamento-whatsapp",
+      "weight": 6,
+      "complexity": "medium",
+      "score": 2,
+      "inCycle": false
+    },
+    {
+      "id": "configuracao-empresa",
+      "weight": 9,
+      "complexity": "medium",
+      "score": 2,
+      "inCycle": false
+    },
+    {
+      "id": "historico",
+      "weight": 10,
+      "complexity": "medium",
+      "score": 2,
+      "inCycle": true
+    },
+    {
+      "id": "pwa-offline",
+      "weight": 8,
+      "complexity": "medium",
+      "score": 2,
+      "inCycle": false
+    }
+  ],
+  "edges": [
+    {
+      "source": "notas-fiscais",
+      "target": "compartilhamento-whatsapp",
+      "value": 1
+    },
+    {
+      "source": "notas-fiscais",
+      "target": "historico",
+      "value": 1
+    },
+    {
+      "source": "coletas",
+      "target": "catalogo-produtos",
+      "value": 1
+    },
+    {
+      "source": "coletas",
+      "target": "scanner-codigos",
+      "value": 1
+    },
+    {
+      "source": "coletas",
+      "target": "historico",
+      "value": 1
+    },
+    {
+      "source": "catalogo-produtos",
+      "target": "historico",
+      "value": 1
+    },
+    {
+      "source": "historico",
+      "target": "catalogo-produtos",
+      "value": 1
+    },
+    {
+      "source": "historico",
+      "target": "coletas",
+      "value": 1
+    },
+    {
+      "source": "historico",
+      "target": "notas-fiscais",
+      "value": 1
+    }
+  ],
+  "cycles": [
+    "notas-fiscais",
+    "historico",
+    "coletas",
+    "catalogo-produtos"
+  ]
+}

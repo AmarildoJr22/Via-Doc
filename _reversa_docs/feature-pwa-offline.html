@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feature: pwa-offline | Via Documentos Metro Edition</title>
+
+    <!-- Meta-tags do Reversa para auto-discovery -->
+    <meta name="reversa-category" content="diagram">
+    <meta name="reversa-template" content="feature">
+    <meta name="reversa-source-md" content="../_reversa_sdd/pwa-offline/requirements.md">
+    <meta name="reversa-producer-agent" content="reversa-docs-storyteller">
+    <meta name="reversa-generated-at" content="2026-11-29T01:23:21.361Z">
+    <meta name="reversa-schema-version" content="1">
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/pages.css">
+    
+</head>
+<body data-style="sober" data-page="feature-pwa-offline">
+
+    <header class="reversa-doc-header">
+        <a class="reversa-doc-logo" href="index.html" aria-label="Início">
+            <span class="seal" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Selo generativo"><rect width="64" height="64" fill="#f5f3ee"/><polygon points="13.53,10.75 41.17,5.37 59.64,26.63 50.47,53.25 22.83,58.63 4.36,37.37" fill="none" stroke="#3d4a5c" stroke-width="0.77" stroke-linejoin="round" opacity="1.00"/><polygon points="20.19,14.49 41.26,13.02 53.07,30.53 43.81,49.51 22.74,50.98 10.93,33.47" fill="none" stroke="#7c8a99" stroke-width="1.08" stroke-linejoin="round" opacity="0.85"/><polygon points="25.61,19.45 39.67,20.19 46.06,32.74 38.39,44.55 24.33,43.81 17.94,31.26" fill="none" stroke="#a06b4a" stroke-width="1.38" stroke-linejoin="round" opacity="0.70"/><circle cx="32" cy="32" r="3.84" fill="#1e2937"/></svg></span>
+            <span class="project-name">Via Documentos Metro Edition</span>
+        </a>
+        <nav class="reversa-doc-nav" aria-label="Seções da documentação">
+            <a href="index.html" data-page-id="index">Visão geral</a><a href="arquitetura.html" data-page-id="arquitetura">Arquitetura 3D</a><a href="modulos.html" data-page-id="modulos">Módulos</a><a href="metricas.html" data-page-id="metricas">Métricas</a><a href="glossario.html" data-page-id="glossario">Glossário</a><a href="deck.html" data-page-id="deck">Deck</a>
+        </nav>
+        <div class="reversa-doc-toolbar">
+            <button type="button" class="theme-toggle" aria-label="Alternar tema">
+                <span class="theme-toggle-label">Tema</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="reversa-doc-main" role="main">
+        <div class="reversa-doc-payload">
+            <h1 class="reversa-doc-title">Feature: pwa-offline</h1>
+            
+<article class="reversa-doc-feature">
+  <section class="reversa-doc-feature-tldr">
+    <h2>TL;DR</h2>
+    <p><strong>pwa-offline</strong> &middot; 8 requisito(s) funcional(is). Fonte: <code>_reversa_sdd/pwa-offline/</code>.</p>
+  </section>
+  <section class="reversa-doc-feature-accordion">
+    <details open><summary>Requisitos</summary><div data-section="requirements"><h2>Visão Geral</h2><p>Empacota o app como PWA instalável e offline: manifesto (<code>standalone</code>, portrait) e service worker que serve o app shell do cache (cache-first), permitindo abrir sem rede após a primeira visita. 🟢</p><h2>Responsabilidades</h2><ul><li>Declarar o manifesto de instalação (nome, ícones, display). 🟢</li><li>Registrar o service worker quando aplicável. 🟢</li><li>Cachear o app shell e servir offline. 🟢</li><li>Limpar caches antigos na ativação. 🟢</li><li>Ignorar o SW quando dentro do APK (<code>AndroidScanner</code>). 🟢</li></ul><h2>Regras de Negócio</h2><ul><li>SW registrado apenas se <code>'serviceWorker' in navigator</code>, protocolo <code>http(s)</code> e <strong>sem</strong> <code>window.AndroidScanner</code>. 🟢</li><li>App shell cacheado: <code>./</code>, <code>index.html</code>, <code>manifest.webmanifest</code>, <code>icon-192.png</code>, <code>icon-512.png</code>. 🟢</li><li>Estratégia <strong>cache-first</strong> para GET same-origin; requisições cross-origin são ignoradas. 🟢</li><li>Falha de rede cai no <code>index.html</code> cacheado (fallback SPA). 🟢</li><li>Cache nomeado <code>via-documentos-metro-shell-v1</code>; caches antigos são deletados na ativação. 🟢</li><li>As bibliotecas de leitura (Boletos-desc-br, JsQR, DANFE) devem ser <strong>empacotadas localmente</strong> para funcionar offline (substitui-se a dependência de CDN). 🟢 <em>(revisão Q12)</em></li><li>Deve haver <strong>aviso de "nova versão disponível"</strong> e política de invalidação de cache (versão em <code>CACHE_NAME</code> + prompt de atualização). 🟡 <em>(revisão Q13 — proposta do Revisor)</em></li><li>As fotos usadas na leitura vão para uma <strong>pasta temporária</strong> (não à galeria). 🟢 <em>(revisão Q12)</em></li></ul><h2>Requisitos Funcionais</h2><table><thead><tr><th>ID</th><th>Requisito</th><th>Prioridade</th><th>Critério de Aceite</th></tr></thead><tbody><tr><td>RF-01</td><td>Registrar service worker</td><td>Must</td><td>SW ativo fora do APK em HTTPS</td></tr><tr><td>RF-02</td><td>Cachear app shell</td><td>Must</td><td>App abre offline</td></tr><tr><td>RF-03</td><td>Servir cache-first same-origin</td><td>Must</td><td>Assets vêm do cache; rede atualiza</td></tr><tr><td>RF-04</td><td>Fallback offline para <code>index.html</code></td><td>Should</td><td>Navegação offline cai no shell</td></tr><tr><td>RF-05</td><td>Limpar caches antigos</td><td>Should</td><td>Apenas o cache atual permanece</td></tr><tr><td>RF-06</td><td>Manifesto de instalação</td><td>Must</td><td>App instalável na tela inicial</td></tr><tr><td>RF-07</td><td>Cachear libs de leitura para uso offline</td><td>Must</td><td>Boletos-desc-br/JsQR/DANFE disponíveis sem rede <em>(Q12)</em></td></tr><tr><td>RF-08</td><td>Aviso de "nova versão disponível"</td><td>Should</td><td>Prompt ao detectar novo SW aguardando <em>(Q13)</em></td></tr></tbody></table><h2>Requisitos Não Funcionais</h2><table><thead><tr><th>Tipo</th><th>Requisito inferido</th><th>Evidência no código</th><th>Confiança</th></tr></thead><tbody><tr><td>Disponibilidade</td><td>Abre sem rede após 1ª visita</td><td><code>HTML/sw.js:4-9</code></td><td>🟢</td></tr><tr><td>Performance</td><td>Resposta imediata via cache</td><td><code>HTML/sw.js:15-16</code></td><td>🟢</td></tr><tr><td>Segurança</td><td>Exige contexto seguro (HTTPS)</td><td><code>HTML/index.html:4169</code></td><td>🟢</td></tr><tr><td>Escalabilidade</td><td>Cache same-origin apenas</td><td><code>HTML/sw.js:13-14</code></td><td>🟢</td></tr></tbody></table><h2>Critérios de Aceitação</h2><pre><code>Dado que hospedo a pasta em HTTPS
+Quando carrego o app
+Então o service worker é registrado
+
+Dado que o app foi carregado uma vez
+Quando perco a conexão
+Então o app abre offline a partir do cache
+
+Dado que estou dentro do APK
+Quando o app carrega
+Então o service worker NÃO é registrado
+
+Dado uma requisição GET de outro domínio
+Quando o fetch passa pelo SW
+Então ela não é interceptada
+
+Dado um novo deploy do shell
+Quando o SW ativa
+Então o cache antigo é removido</code></pre><h2>Prioridade (MoSCoW)</h2><table><thead><tr><th>Requisito</th><th>MoSCoW</th><th>Justificativa</th></tr></thead><tbody><tr><td>Cache do shell + offline</td><td>Must</td><td>Requisito central do uso em loja</td></tr><tr><td>Registro condicional</td><td>Must</td><td>Evita conflito com APK</td></tr><tr><td>Manifesto</td><td>Must</td><td>Instalação</td></tr><tr><td>Fallback SPA</td><td>Should</td><td>Navegação robusta</td></tr><tr><td>Limpeza de cache</td><td>Should</td><td>Higiene de versões</td></tr></tbody></table><h2>Rastreabilidade de Código</h2><table><thead><tr><th>Arquivo</th><th>Função / Classe</th><th>Cobertura</th></tr></thead><tbody><tr><td><code>HTML/sw.js</code></td><td><code>install</code>/<code>activate</code>/<code>fetch</code></td><td>🟢</td></tr><tr><td><code>HTML/manifest.webmanifest</code></td><td>Manifesto PWA</td><td>🟢</td></tr><tr><td><code>HTML/index.html</code></td><td>Registro do SW (final do arquivo, 4167-4176)</td><td>🟢</td></tr></tbody></table></div></details>
+    <details><summary>Design</summary><div data-section="design"><h2>Interface</h2><table><thead><tr><th>Símbolo</th><th>Local</th><th>Descrição</th></tr></thead><tbody><tr><td><code>CACHE_NAME</code></td><td><code>sw.js:2</code></td><td><code>via-documentos-metro-shell-v1</code></td></tr><tr><td><code>APP_SHELL</code></td><td><code>sw.js:3</code></td><td><code>['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png']</code></td></tr><tr><td><code>install</code></td><td><code>sw.js:4-6</code></td><td><code>cache.addAll(APP_SHELL)</code> + <code>skipWaiting</code></td></tr><tr><td><code>activate</code></td><td><code>sw.js:7-9</code></td><td>Deleta caches ≠ atual + <code>clients.claim</code></td></tr><tr><td><code>fetch</code></td><td><code>sw.js:10-24</code></td><td>Cache-first same-origin; fallback <code>index.html</code></td></tr><tr><td>Registro</td><td><code>index.html:4167-4176</code></td><td>Condicional no <code>load</code></td></tr></tbody></table><h2>Fluxo Principal</h2><ol><li>Página carrega; no evento <code>load</code>, se aplicável, <code>navigator.serviceWorker.register('./sw.js')</code>.</li><li>SW <code>install</code>: abre cache e <code>addAll(APP_SHELL)</code>; <code>skipWaiting</code>.</li><li>SW <code>activate</code>: remove caches antigos; <code>clients.claim</code>.</li><li><code>fetch</code> (GET same-origin): <code>caches.match</code> → se hit, retorna; senão <code>fetch</code> e <code>cache.put</code> da cópia; erro → <code>caches.match('./index.html')</code>.</li></ol><h2>Manifesto</h2><table><thead><tr><th>Campo</th><th>Valor</th></tr></thead><tbody><tr><td><code>id</code> / <code>start_url</code></td><td><code>./index.html</code></td></tr><tr><td><code>scope</code></td><td><code>./</code></td></tr><tr><td><code>display</code></td><td><code>standalone</code></td></tr><tr><td><code>orientation</code></td><td><code>portrait</code></td></tr><tr><td><code>background_color</code> / <code>theme_color</code></td><td><code>#000000</code></td></tr><tr><td><code>lang</code></td><td><code>pt-BR</code></td></tr><tr><td>ícones</td><td>192/512 PNG <code>any maskable</code></td></tr></tbody></table><h2>Fluxos Alternativos</h2><ul><li><strong>Dentro do APK:</strong> <code>window.AndroidScanner</code> presente → registro pulado (4169).</li><li><strong>Não-HTTP(S):</strong> <code>file://</code>/<code>content://</code> não registra (regex de protocolo).</li><li><strong>Erro de registro:</strong> <code>console.warn</code> (4171-4173).</li><li><strong>Requisição cross-origin:</strong> ignorada pelo SW (não interceptada).</li></ul><h2>Política de atualização de cache (revisão Q13 — proposta)</h2><p>Decisão sugerida pelo Revisor (aguarda confirmação → 🟡):</p><ol><li><strong>Versionar o cache</strong> por build: <code>CACHE_NAME = 'via-documentos-metro-shell-v&lt;versão&gt;'</code> (já há o padrão <code>-v1</code>).</li><li>No <code>install</code>, pré-cachear o shell <strong>+ as libs de leitura offline</strong> (Boletos-desc-br, JsQR, DANFE) para garantir o RF-07.</li><li>Em <code>activate</code>, manter a limpeza de caches antigos (já implementada, <code>sw.js:7-9</code>).</li><li><strong>Aviso de nova versão:</strong> usar <code>registration.onupdatefound</code> + <code>installing.statechange</code> → quando houver <code>waiting</code>, exibir um <code>toast</code>/banner "Nova versão disponível — toque para atualizar" que envia <code>SKIP_WAITING</code> ao SW e recarrega.</li><li><strong>Não</strong> forçar atualização automática durante uso (evita perder coleta em andamento); atualizar só no <code>load</code>/ação do usuário.</li></ol><p>Justificativa: mantém offline confiável (cache-first), corrige a lacuna do ZXing (G-M1) e evita a armadilha de serviço de versão antiga presa em cache.</p><h2>Dependências</h2><ul><li><strong>Navegador</strong> — Service Worker API, Cache API, Web App Manifest.</li><li><strong>Assets</strong> — <code>index.html</code>, <code>manifest.webmanifest</code>, ícones.</li></ul><h2>Decisões de Design Identificadas</h2><table><thead><tr><th>Decisão</th><th>Evidência no código</th><th>Confiança</th></tr></thead><tbody><tr><td>Cache-first do app shell (ver ADR 005)</td><td><code>sw.js:15-16</code></td><td>🟢</td></tr><tr><td>Registro condicional (fora do APK)</td><td><code>index.html:4169</code></td><td>🟢</td></tr><tr><td>Fallback SPA para <code>index.html</code></td><td><code>sw.js:23</code></td><td>🟢</td></tr><tr><td>CDN externa fora do cache</td><td><code>sw.js:13-14</code></td><td>🟢</td></tr></tbody></table><h2>Estado Interno</h2><p>Cache do navegador (<code>CacheStorage</code>); não toca no <code>state</code> da aplicação.</p><h2>Observabilidade</h2><ul><li><code>console.warn</code> no falha de registro; sem telemetria.</li></ul><h2>Riscos e Lacunas</h2><ul><li>🔴 ZXing-WASM não é cacheado → leitura por foto offline falha.</li><li>🟡 Versão do cache manual (renomear <code>CACHE_NAME</code> a cada release).</li><li>🟡 Sem aviso de nova versão ao usuário.</li></ul></div></details>
+    <details><summary>Tasks</summary><div data-section="tasks"><h2>Pré-requisitos</h2><ul><li>[ ] Host HTTPS disponível</li><li>[ ] Assets do shell presentes na pasta</li></ul><h2>Tarefas</h2><ul><li>[ ] T-01, Criar <code>manifest.webmanifest</code></li><li>Origem no legado: <code>HTML/manifest.webmanifest</code></li><li>Critério de pronto: instalável (standalone, portrait, ícones)</li><li>Confiança: 🟢</li></ul><ul><li>[ ] T-02, Implementar <code>install</code> do SW (cache do shell)</li><li>Origem no legado: <code>HTML/sw.js:4-6</code></li><li>Critério de pronto: <code>APP_SHELL</code> cacheado no install</li><li>Confiança: 🟢</li></ul><ul><li>[ ] T-03, Implementar <code>activate</code> (limpeza + claim)</li><li>Origem no legado: <code>HTML/sw.js:7-9</code></li><li>Critério de pronto: apenas cache atual permanece</li><li>Confiança: 🟢</li></ul><ul><li>[ ] T-04, Implementar <code>fetch</code> cache-first com fallback</li><li>Origem no legado: <code>HTML/sw.js:10-24</code></li><li>Critério de pronto: same-origin do cache; offline cai no index</li><li>Confiança: 🟢</li></ul><ul><li>[ ] T-05, Implementar registro condicional no app</li><li>Origem no legado: <code>HTML/index.html:4167-4176</code></li><li>Critério de pronto: registra só em http(s) e sem <code>AndroidScanner</code></li><li>Confiança: 🟢</li></ul><ul><li>[ ] T-06, Vincular manifesto/ícones no HTML</li><li>Origem no legado: <code>HTML/index.html:7</code> + ícones</li><li>Critério de pronto: <code>&lt;link rel=manifest&gt;</code> e ícones referenciados</li><li>Confiança: 🟢</li></ul><ul><li>[ ] T-07, Empacotar/cachear libs de leitura offline (Boletos-desc-br, JsQR, DANFE)</li><li>Origem no legado: substitui o <code>carregarZXing</code> via CDN (<code>HTML/index.html:2174-2206</code>)</li><li>Critério de pronto: leitura por foto/câmera funciona sem rede</li><li>Confiança: 🟢 <em>(revisão Q12)</em></li></ul><ul><li>[ ] T-08, Aviso de "nova versão disponível" + versionamento de cache</li><li>Origem no legado: <code>HTML/sw.js:2</code> (CACHE_NAME manual)</li><li>Critério de pronto: prompt aparece com SW em <code>waiting</code>; só atualiza no load/ação (sem quebrar coleta em andamento)</li><li>Confiança: 🟡 <em>(revisão Q13 — proposta)</em></li></ul><h2>Tarefas de Teste</h2><ul><li>[ ] TT-01, App abre offline após 1ª visita</li><li>[ ] TT-02, Novo deploy limpa cache antigo</li><li>[ ] TT-03, Dentro do APK não registra SW</li><li>[ ] TT-04, Requisição cross-origin não é interceptada</li><li>[ ] TT-05, App instalável na tela inicial</li></ul><h2>Tarefas de Migração de Dados (se aplicável)</h2><ul><li>n/a (o SW não migra dados do app)</li></ul><h2>Ordem Sugerida</h2><ol><li>T-01 (manifesto)</li><li>T-02..T-04 (SW)</li><li>T-05..T-06 (registro e vínculo)</li></ol><h2>Lacunas Pendentes (🔴)</h2><ul><li>Cachear ZXing para leitura por foto offline?</li><li>Aviso de atualização de versão ao usuário?</li></ul></div></details>
+  </section>
+</article>
+        </div>
+    </main>
+
+    <aside class="reversa-doc-sidebar" aria-label="Controles" data-page="feature-pwa-offline">
+        
+    </aside>
+
+    <footer class="reversa-doc-footer">
+        <span class="reversa-doc-footer-text">
+            Gerado por Reversa em <time datetime="2026-11-29T01:23:21.361Z">28/11/2026, 22:23:21</time>
+        </span>
+        <span class="reversa-doc-footer-sep" aria-hidden="true">·</span>
+        <a href="../_reversa_sdd/pwa-offline/requirements.md" class="reversa-doc-source-link">Fonte em markdown</a>
+    </footer>
+
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/nav.js"></script>
+    <script src="assets/js/sidebar.js"></script>
+    
+</body>
+</html>

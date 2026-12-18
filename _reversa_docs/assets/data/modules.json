@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-29T01:16:07.267Z",
+  "rootPath": "D:\\Projetos\\APK\\software-engineering-master-agent\\Reversa\\Via_Documentos_Metro_Edition_HTML_PWA_Pacote",
+  "note": "Projeto single-file (HTML/JS). Os nós representam MÓDULOS LÓGICOS (features); \"weight\" = nº de requisitos funcionais. LOC real é por arquivo (abaixo).",
+  "modules": [
+    {
+      "id": "notas-fiscais",
+      "name": "notas-fiscais",
+      "folder": "feature",
+      "weight": 9,
+      "rf": 9,
+      "functions": 10,
+      "rules": 4,
+      "entities": 2,
+      "partial": false,
+      "dataSource": "modules.json",
+      "complexity": "high",
+      "complexityScore": 3,
+      "language": "js",
+      "type": "logical",
+      "deps": [
+        "compartilhamento-whatsapp",
+        "historico"
+      ]
+    },
+    {
+      "id": "coletas",
+      "name": "coletas",
+      "folder": "feature",
+      "weight": 16,
+      "rf": 16,
+      "functions": 10,
+      "rules": 3,
+      "entities": 2,
+      "partial": false,
+      "dataSource": "modules.json",
+      "complexity": "high",
+      "complexityScore": 3,
+      "language": "js",
+      "type": "logical",
+      "deps": [
+        "catalogo-produtos",
+        "scanner-codigos",
+        "historico"
+      ]
+    },
+    {
+      "id": "catalogo-produtos",
+      "name": "catalogo-produtos",
+      "folder": "feature",
+      "weight": 8,
+      "rf": 8,
+      "functions": 5,
+      "rules": 3,
+      "entities": 1,
+      "partial": false,
+      "dataSource": "modules.json",
+      "complexity": "medium",
+      "complexityScore": 2,
+      "language": "js",
+      "type": "logical",
+      "deps": [
+        "historico"
+      ]
+    },
+    {
+      "id": "scanner-codigos",
+      "name": "scanner-codigos",
+      "folder": "feature",
+      "weight": 9,
+      "rf": 9,
+      "functions": 9,
+      "rules": 4,
+      "entities": 1,
+      "partial": false,
+      "dataSource": "modules.json",
+      "complexity": "high",
+      "complexityScore": 3,
+      "language": "js",
+      "type": "logical",
+      "deps": []
+    },
+    {
+      "id": "compartilhamento-whatsapp",
+      "name": "compartilhamento-whatsapp",
+      "folder": "feature",
+      "weight": 6,
+      "rf": 6,
+      "functions": null,
+      "rules": null,
+      "entities": null,
+      "partial": true,
+      "dataSource": "surface-sdd",
+      "complexity": "medium",
+      "complexityScore": 2,
+      "language": "js",
+      "type": "logical",
+      "deps": []
+    },
+    {
+      "id": "configuracao-empresa",
+      "name": "configuracao-empresa",
+      "folder": "feature",
+      "weight": 9,
+      "rf": 9,
+      "functions": null,
+      "rules": null,
+      "entities": null,
+      "partial": true,
+      "dataSource": "surface-sdd",
+      "complexity": "medium",
+      "complexityScore": 2,
+      "language": "js",
+      "type": "logical",
+      "deps": []
+    },
+    {
+      "id": "historico",
+      "name": "historico",
+      "folder": "feature",
+      "weight": 10,
+      "rf": 10,
+      "functions": 6,
+      "rules": 4,
+      "entities": 1,
+      "partial": false,
+      "dataSource": "modules.json",
+      "complexity": "medium",
+      "complexityScore": 2,
+      "language": "js",
+      "type": "logical",
+      "deps": [
+        "catalogo-produtos",
+        "coletas",
+        "notas-fiscais"
+      ]
+    },
+    {
+      "id": "pwa-offline",
+      "name": "pwa-offline",
+      "folder": "feature",
+      "weight": 8,
+      "rf": 8,
+      "functions": null,
+      "rules": null,
+      "entities": null,
+      "partial": true,
+      "dataSource": "surface-sdd",
+      "complexity": "medium",
+      "complexityScore": 2,
+      "language": "js",
+      "type": "logical",
+      "deps": []
+    }
+  ],
+  "files": [
+    {
+      "id": "HTML/index.html",
+      "name": "index.html",
+      "folder": "HTML",
+      "loc": 4027,
+      "language": "js"
+    },
+    {
+      "id": "HTML/sw.js",
+      "name": "sw.js",
+      "folder": "HTML",
+      "loc": 25,
+      "language": "js"
+    },
+    {
+      "id": "HTML/manifest.webmanifest",
+      "name": "manifest.webmanifest",
+      "folder": "HTML",
+      "loc": 17,
+      "language": "json"
+    }
+  ]
+}

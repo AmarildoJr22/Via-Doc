@@ -1,0 +1,12 @@
+[
+  { "expr": "location.href", "waitMs": 300 },
+  { "expr": "location.href='/teste-a.html'; 'navegou'", "waitMs": 3000 },
+  { "expr": "location.href", "waitMs": 300 },
+  { "expr": "typeof linkWhatsApp==='function' ? linkWhatsApp('teste de envio') : 'sem linkWhatsApp'", "waitMs": 300 },
+  { "expr": "window.location.href='whatsapp://send/?phone=5511999999999&text=teste'; 'pediu whatsapp://'", "waitMs": 2500 },
+  { "expr": "location.href", "waitMs": 300 },
+  { "expr": "window.location.href='tel:5511999999999'; 'pediu tel:'", "waitMs": 2500 },
+  { "expr": "location.href", "waitMs": 300 },
+  { "expr": "window.location.href='https://wa.me/5511999999999?text=teste'; 'pediu wa.me (cadeia real)'", "waitMs": 8000 },
+  { "expr": "location.href", "waitMs": 300 }
+]

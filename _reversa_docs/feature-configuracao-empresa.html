@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feature: configuracao-empresa | Via Documentos Metro Edition</title>
+
+    <!-- Meta-tags do Reversa para auto-discovery -->
+    <meta name="reversa-category" content="diagram">
+    <meta name="reversa-template" content="feature">
+    <meta name="reversa-source-md" content="../_reversa_sdd/configuracao-empresa/requirements.md">
+    <meta name="reversa-producer-agent" content="reversa-docs-storyteller">
+    <meta name="reversa-generated-at" content="2026-11-29T01:23:21.361Z">
+    <meta name="reversa-schema-version" content="1">
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/pages.css">
+    
+</head>
+<body data-style="sober" data-page="feature-configuracao-empresa">
+
+    <header class="reversa-doc-header">
+        <a class="reversa-doc-logo" href="index.html" aria-label="Início">
+            <span class="seal" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Selo generativo"><rect width="64" height="64" fill="#f5f3ee"/><polygon points="13.53,10.75 41.17,5.37 59.64,26.63 50.47,53.25 22.83,58.63 4.36,37.37" fill="none" stroke="#3d4a5c" stroke-width="0.77" stroke-linejoin="round" opacity="1.00"/><polygon points="20.19,14.49 41.26,13.02 53.07,30.53 43.81,49.51 22.74,50.98 10.93,33.47" fill="none" stroke="#7c8a99" stroke-width="1.08" stroke-linejoin="round" opacity="0.85"/><polygon points="25.61,19.45 39.67,20.19 46.06,32.74 38.39,44.55 24.33,43.81 17.94,31.26" fill="none" stroke="#a06b4a" stroke-width="1.38" stroke-linejoin="round" opacity="0.70"/><circle cx="32" cy="32" r="3.84" fill="#1e2937"/></svg></span>
+            <span class="project-name">Via Documentos Metro Edition</span>
+        </a>
+        <nav class="reversa-doc-nav" aria-label="Seções da documentação">
+            <a href="index.html" data-page-id="index">Visão geral</a><a href="arquitetura.html" data-page-id="arquitetura">Arquitetura 3D</a><a href="modulos.html" data-page-id="modulos">Módulos</a><a href="metricas.html" data-page-id="metricas">Métricas</a><a href="glossario.html" data-page-id="glossario">Glossário</a><a href="deck.html" data-page-id="deck">Deck</a>
+        </nav>
+        <div class="reversa-doc-toolbar">
+            <button type="button" class="theme-toggle" aria-label="Alternar tema">
+                <span class="theme-toggle-label">Tema</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="reversa-doc-main" role="main">
+        <div class="reversa-doc-payload">
+            <h1 class="reversa-doc-title">Feature: configuracao-empresa</h1>
+            
+<article class="reversa-doc-feature">
+  <section class="reversa-doc-feature-tldr">
+    <h2>TL;DR</h2>
+    <p><strong>configuracao-empresa</strong> &middot; 9 requisito(s) funcional(is). Fonte: <code>_reversa_sdd/configuracao-empresa/</code>.</p>
+  </section>
+  <section class="reversa-doc-feature-accordion">
+    <details open><summary>Requisitos</summary><div data-section="requirements"><h2>Visão Geral</h2><p>Tela de cadastro que define a identidade operacional do aparelho: filial, gerente, empresa (entre 3 fixas), WhatsApp de destino, além de tema e som. Esses dados identificam todas as mensagens e o chip da topbar. 🟢</p><h2>Responsabilidades</h2><ul><li>Capturar e persistir filial, gerente, empresa e WhatsApp. 🟢</li><li>Selecionar a empresa entre 3 opções fixas. 🟢</li><li>Exibir o chip (filial/gerente) na topbar com estado pendente quando incompleto. 🟢</li><li>Alternar tema (dark/light) e som. 🟢</li><li>Permitir desfazer alterações de cadastro. 🟢</li></ul><h2>Regras de Negócio</h2><ul><li>Empresas e filiais devem ser <strong>configuráveis</strong> (fora do código) — o legado tem 3 fixas (Empresa 1: matriz + 17 filiais; Empresa 2: matriz + 2 filiais; Empresa 3: matriz), a reimplementação deve permitir cadastro. 🟢 <em>(revisão Q14)</em></li><li>O aparelho deve suportar <strong>múltiplos perfis/operadores</strong>. 🟢 <em>(revisão Q15)</em></li><li>WhatsApp armazenado apenas como dígitos. 🟢</li><li>Chip da topbar: se filial e gerente existem, mostra-os; senão marca "pendente". 🟢</li><li>Tema persiste e atualiza <code>theme-color</code> (preto no dark, branco no light). 🟢</li><li>Alterações de cadastro são reversíveis (undo de 1 nível). 🟢</li><li><code>limpar-cadastro</code> gera snapshot antes de limpar. 🟢</li></ul><h2>Requisitos Funcionais</h2><table><thead><tr><th>ID</th><th>Requisito</th><th>Prioridade</th><th>Critério de Aceite</th></tr></thead><tbody><tr><td>RF-01</td><td>Preencher filial e gerente</td><td>Must</td><td>Chip da topbar atualiza</td></tr><tr><td>RF-02</td><td>Selecionar empresa (3 fixas)</td><td>Must</td><td>Valor persistido</td></tr><tr><td>RF-03</td><td>Cadastrar WhatsApp de destino</td><td>Should</td><td>Número usado no envio</td></tr><tr><td>RF-04</td><td>Alternar tema</td><td>Should</td><td>Tema aplica e persiste</td></tr><tr><td>RF-05</td><td>Alternar som</td><td>Could</td><td>Beeps ligam/desligam</td></tr><tr><td>RF-06</td><td>Limpar cadastro</td><td>Should</td><td>Campos esvaziados, reversível</td></tr><tr><td>RF-07</td><td>Desfazer alteração de cadastro</td><td>Should</td><td>Restaura snapshot</td></tr><tr><td>RF-08</td><td>Empresas/filiais configuráveis</td><td>Must</td><td>Cadastro/edição fora do código <em>(Q14)</em></td></tr><tr><td>RF-09</td><td>Múltiplos perfis/operadores por aparelho</td><td>Should</td><td>Troca de perfil separa dados <em>(Q15)</em></td></tr></tbody></table><h2>Requisitos Não Funcionais</h2><table><thead><tr><th>Tipo</th><th>Requisito inferido</th><th>Evidência no código</th><th>Confiança</th></tr></thead><tbody><tr><td>Usabilidade</td><td>Chip pendente sinaliza cadastro incompleto</td><td><code>HTML/index.html:2577-2582</code></td><td>🟢</td></tr><tr><td>Persistência</td><td>Cadastro salvo em <code>localStorage</code></td><td><code>HTML/index.html:3970</code></td><td>🟢</td></tr><tr><td>Acessibilidade</td><td><code>:focus-visible</code> e <code>theme-color</code> dinâmico</td><td><code>HTML/index.html:85-88, 2571</code></td><td>🟢</td></tr></tbody></table><h2>Critérios de Aceitação</h2><pre><code>Dado que estou no cadastro
+Quando preencho filial e gerente
+Então o chip da topbar exibe ambos e deixa de ficar pendente
+
+Dado que seleciono uma empresa
+Quando salvo
+Então o valor é persistido e usado no contexto
+
+Dado que cadastro um WhatsApp
+Quando envio uma coleta
+Então o link wa.me usa esse número
+
+Dado que limpo o cadastro
+Quando clico em desfazer
+Então os valores anteriores são restaurados
+
+Dado que alterno o tema
+Quando recarrego o app
+Então o tema escolhido persiste</code></pre><h2>Prioridade (MoSCoW)</h2><table><thead><tr><th>Requisito</th><th>MoSCoW</th><th>Justificativa</th></tr></thead><tbody><tr><td>Filial + gerente</td><td>Must</td><td>Identidade das mensagens</td></tr><tr><td>Empresa</td><td>Must</td><td>Contexto organizacional</td></tr><tr><td>WhatsApp</td><td>Should</td><td>Destino do envio</td></tr><tr><td>Tema/som</td><td>Should</td><td>Preferências</td></tr><tr><td>Undo</td><td>Should</td><td>Recuperação</td></tr><tr><td>Limpar</td><td>Could</td><td>Manutenção</td></tr></tbody></table><h2>Rastreabilidade de Código</h2><table><thead><tr><th>Arquivo</th><th>Função / Classe</th><th>Cobertura</th></tr></thead><tbody><tr><td><code>HTML/index.html</code></td><td><code>EMPRESAS</code> (1488), <code>estadoDefault</code> (1545)</td><td>🟢</td></tr><tr><td><code>HTML/index.html</code></td><td><code>renderCadastro</code> (2711), <code>renderTopbar</code> (2574), <code>nomeEmpresa</code> (2590)</td><td>🟢</td></tr><tr><td><code>HTML/index.html</code></td><td><code>aplicarTema</code> (2569), <code>ACOES['toggle-tema']</code> (3390), <code>ACOES['toggle-som']</code> (3397)</td><td>🟢</td></tr><tr><td><code>HTML/index.html</code></td><td><code>ACOES['salvar-cadastro']</code> (3403), <code>ACOES['limpar-cadastro']</code> (3417), <code>ACOES['undo']</code> (3424)</td><td>🟢</td></tr><tr><td><code>HTML/index.html</code></td><td><code>input-filial</code> (3968), <code>change-empresa</code> (4055)</td><td>🟢</td></tr></tbody></table></div></details>
+    <details><summary>Design</summary><div data-section="design"><h2>Interface</h2><table><thead><tr><th>Símbolo</th><th>Assinatura</th><th>Retorno</th><th>Observação</th></tr></thead><tbody><tr><td><code>renderCadastro</code></td><td><code>()</code></td><td><code>string (HTML)</code></td><td>Formulário de identidade</td></tr><tr><td><code>renderTopbar</code></td><td><code>()</code></td><td><code>void</code></td><td>Atualiza chip (filial/gerente)</td></tr><tr><td><code>nomeEmpresa</code></td><td><code>(id)</code></td><td><code>string</code></td><td>Nome a partir de <code>EMPRESAS</code></td></tr><tr><td><code>aplicarTema</code></td><td><code>()</code></td><td><code>void</code></td><td><code>data-theme</code> + <code>theme-color</code></td></tr><tr><td><code>ACOES['salvar-cadastro']</code></td><td><code>()</code></td><td><code>void</code></td><td>Persiste e volta</td></tr><tr><td><code>ACOES['limpar-cadastro']</code></td><td><code>()</code></td><td><code>void</code></td><td>Snapshot + limpa</td></tr><tr><td><code>ACOES['undo']</code></td><td><code>()</code></td><td><code>void</code></td><td>Restaura por tipo</td></tr></tbody></table><h2>Fluxo Principal</h2><ol><li><code>ACOES['ir-cadastro']</code> (3388) → <code>state.tela='cadastro'</code>.</li><li><code>renderCadastro</code> (2711) desenha campos; <code>input-filial</code> (3968) grava <code>filial/gerente/whatsapp</code>; <code>change-empresa</code> (4055) grava <code>empresa</code>.</li><li><code>ACOES['salvar-cadastro']</code> (3403) persiste e retorna à home.</li><li><code>renderTopbar</code> (2574) reflete filial/gerente ou estado pendente.</li><li>Preferências: <code>toggle-tema</code> (3390) chama <code>aplicarTema</code>; <code>toggle-som</code> (3397) alterna <code>somAtivo</code>.</li></ol><h2>Fluxos Alternativos</h2><ul><li><strong>Cadastro incompleto:</strong> chip mostra estado "pendente" (2577-2582).</li><li><strong><code>limpar-cadastro</code>:</strong> grava <code>ultimaAcao={tipo:'cadastro',...}</code> antes de limpar (3417-3423).</li><li><strong>Undo:</strong> <code>ACOES['undo']</code> restaura cadastro/itens/catálogo conforme <code>ultimaAcao.tipo</code> (3424-3442).</li></ul><h2>Dependências</h2><ul><li><strong>Persistência</strong> — <code>salvarEstado</code>.</li><li><strong>UI/tema</strong> — <code>aplicarTema</code>, <code>renderTopbar</code>.</li><li><strong>Envio</strong> — consome <code>state.whatsapp</code>.</li></ul><h2>Decisões de Design Identificadas</h2><table><thead><tr><th>Decisão</th><th>Evidência no código</th><th>Confiança</th></tr></thead><tbody><tr><td>Empresas fixas (hardcoded)</td><td>1488-1492</td><td>🟢</td></tr><tr><td>WhatsApp normalizado para dígitos</td><td>3970</td><td>🟢</td></tr><tr><td>Tema via atributo <code>data-theme</code> + <code>meta theme-color</code></td><td>2569-2573</td><td>🟢</td></tr><tr><td>Undo genérico por <code>ultimaAcao.tipo</code></td><td>3424-3442</td><td>🟢</td></tr></tbody></table><h2>Estado Interno</h2><p><code>state.filial</code>, <code>state.gerente</code>, <code>state.empresa</code>, <code>state.whatsapp</code>, <code>state.tema</code>, <code>state.somAtivo</code>, <code>ultimaAcao</code>.</p><h2>Observabilidade</h2><ul><li><code>toast('✓ Desfeito'|'Cadastro salvo')</code>; sem telemetria.</li></ul><h2>Riscos e Lacunas</h2><ul><li>✅ Empresas/filiais passam a ser configuráveis fora do código (revisão Q14).</li><li>🟡 Sem validação de formato do WhatsApp (DDI/DDD).</li><li>✅ Múltiplos perfis/operadores passam a ser suportados (revisão Q15).</li></ul></div></details>
+    <details><summary>Tasks</summary><div data-section="tasks"><h2>Pré-requisitos</h2><ul><li>[ ] Persistência (<code>salvarEstado</code>) disponível</li><li>[ ] Topbar/UI disponíveis</li></ul><h2>Tarefas</h2><ul><li>[ ] T-01, Definir <code>EMPRESAS</code> e campos de cadastro no estado</li><li>Origem no legado: <code>HTML/index.html:1488-1492, 1545-1570</code></li><li>Critério de pronto: 3 empresas; campos filial/gerente/empresa/whatsapp</li><li>Confiança: 🟢</li></ul><ul><li>[ ] T-02, Implementar <code>renderCadastro</code></li><li>Origem no legado: <code>HTML/index.html:2711-2750</code></li><li>Critério de pronto: formulário com todos os campos</li><li>Confiança: 🟢</li></ul><ul><li>[ ] T-03, Implementar <code>renderTopbar</code> (chip pendente/ativo)</li><li>Origem no legado: <code>HTML/index.html:2574-2596</code></li><li>Critério de pronto: chip reflete filial/gerente</li><li>Confiança: 🟢</li></ul><ul><li>[ ] T-04, Implementar salvamento e limpeza do cadastro</li><li>Origem no legado: <code>HTML/index.html:3403-3423</code></li><li>Critério de pronto: persiste; limpar gera snapshot</li><li>Confiança: 🟢</li></ul><ul><li>[ ] T-05, Implementar tema e som</li><li>Origem no legado: <code>HTML/index.html:2569-2573, 3390-3402</code></li><li>Critério de pronto: tema/som aplicam e persistem</li><li>Confiança: 🟢</li></ul><ul><li>[ ] T-06, Integrar undo de cadastro</li><li>Origem no legado: <code>HTML/index.html:3424-3432</code></li><li>Critério de pronto: restaura snapshot de cadastro</li><li>Confiança: 🟢</li></ul><ul><li>[ ] T-07, Cadastro configurável de empresas/filiais (fora do código)</li><li>Origem no legado: hoje <code>EMPRESAS</code> hardcoded (<code>HTML/index.html:1488-1492</code>)</li><li>Critério de pronto: usuário cria/edita empresas e filiais; substitui a lista fixa</li><li>Confiança: 🟢 <em>(revisão Q14)</em></li></ul><ul><li>[ ] T-08, Suporte a múltiplos perfis/operadores</li><li>Origem no legado: n/a (nova função — revisão Q15)</li><li>Critério de pronto: troca de perfil isola os dados por operador</li><li>Confiança: 🟢 <em>(revisão Q15)</em></li></ul><h2>Tarefas de Teste</h2><ul><li>[ ] TT-01, Preencher cadastro atualiza chip</li><li>[ ] TT-02, WhatsApp é normalizado para dígitos</li><li>[ ] TT-03, Tema persiste após reload</li><li>[ ] TT-04, Limpar + desfazer restaura valores</li></ul><h2>Tarefas de Migração de Dados (se aplicável)</h2><ul><li>[ ] TM-01, Garantir campos de cadastro na migração v10/v11→v12</li><li>Origem no legado: <code>HTML/index.html:1590-1602</code></li></ul><h2>Ordem Sugerida</h2><ol><li>T-01..T-02 (modelo + tela)</li><li>T-03..T-04 (topbar e salvamento)</li><li>T-05..T-06 (preferências e undo)</li></ol><h2>Lacunas Pendentes (🔴)</h2><ul><li>Empresas/filiais devem ser configuráveis (fora do código)?</li><li>Múltiplos perfis no mesmo aparelho?</li></ul></div></details>
+  </section>
+</article>
+        </div>
+    </main>
+
+    <aside class="reversa-doc-sidebar" aria-label="Controles" data-page="feature-configuracao-empresa">
+        
+    </aside>
+
+    <footer class="reversa-doc-footer">
+        <span class="reversa-doc-footer-text">
+            Gerado por Reversa em <time datetime="2026-11-29T01:23:21.361Z">28/11/2026, 22:23:21</time>
+        </span>
+        <span class="reversa-doc-footer-sep" aria-hidden="true">·</span>
+        <a href="../_reversa_sdd/configuracao-empresa/requirements.md" class="reversa-doc-source-link">Fonte em markdown</a>
+    </footer>
+
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/nav.js"></script>
+    <script src="assets/js/sidebar.js"></script>
+    
+</body>
+</html>

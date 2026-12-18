@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feature: catalogo-produtos | Via Documentos Metro Edition</title>
+
+    <!-- Meta-tags do Reversa para auto-discovery -->
+    <meta name="reversa-category" content="diagram">
+    <meta name="reversa-template" content="feature">
+    <meta name="reversa-source-md" content="../_reversa_sdd/catalogo-produtos/requirements.md">
+    <meta name="reversa-producer-agent" content="reversa-docs-storyteller">
+    <meta name="reversa-generated-at" content="2026-11-29T01:23:21.361Z">
+    <meta name="reversa-schema-version" content="1">
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/pages.css">
+    
+</head>
+<body data-style="sober" data-page="feature-catalogo-produtos">
+
+    <header class="reversa-doc-header">
+        <a class="reversa-doc-logo" href="index.html" aria-label="Início">
+            <span class="seal" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Selo generativo"><rect width="64" height="64" fill="#f5f3ee"/><polygon points="13.53,10.75 41.17,5.37 59.64,26.63 50.47,53.25 22.83,58.63 4.36,37.37" fill="none" stroke="#3d4a5c" stroke-width="0.77" stroke-linejoin="round" opacity="1.00"/><polygon points="20.19,14.49 41.26,13.02 53.07,30.53 43.81,49.51 22.74,50.98 10.93,33.47" fill="none" stroke="#7c8a99" stroke-width="1.08" stroke-linejoin="round" opacity="0.85"/><polygon points="25.61,19.45 39.67,20.19 46.06,32.74 38.39,44.55 24.33,43.81 17.94,31.26" fill="none" stroke="#a06b4a" stroke-width="1.38" stroke-linejoin="round" opacity="0.70"/><circle cx="32" cy="32" r="3.84" fill="#1e2937"/></svg></span>
+            <span class="project-name">Via Documentos Metro Edition</span>
+        </a>
+        <nav class="reversa-doc-nav" aria-label="Seções da documentação">
+            <a href="index.html" data-page-id="index">Visão geral</a><a href="arquitetura.html" data-page-id="arquitetura">Arquitetura 3D</a><a href="modulos.html" data-page-id="modulos">Módulos</a><a href="metricas.html" data-page-id="metricas">Métricas</a><a href="glossario.html" data-page-id="glossario">Glossário</a><a href="deck.html" data-page-id="deck">Deck</a>
+        </nav>
+        <div class="reversa-doc-toolbar">
+            <button type="button" class="theme-toggle" aria-label="Alternar tema">
+                <span class="theme-toggle-label">Tema</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="reversa-doc-main" role="main">
+        <div class="reversa-doc-payload">
+            <h1 class="reversa-doc-title">Feature: catalogo-produtos</h1>
+            
+<article class="reversa-doc-feature">
+  <section class="reversa-doc-feature-tldr">
+    <h2>TL;DR</h2>
+    <p><strong>catalogo-produtos</strong> &middot; 8 requisito(s) funcional(is). Fonte: <code>_reversa_sdd/catalogo-produtos/</code>.</p>
+  </section>
+  <section class="reversa-doc-feature-accordion">
+    <details open><summary>Requisitos</summary><div data-section="requirements"><h2>Visão Geral</h2><p>Mantém o catálogo local de produtos (EAN-13 + descrição), base para as coletas. Oferece catálogo de exemplo no primeiro uso, importação de arquivo texto, busca e paginação simples. 🟢</p><h2>Responsabilidades</h2><ul><li>Prover catálogo inicial de exemplo. 🟢</li><li>Importar produtos de arquivo <code>.txt</code> (ISO-8859-1). 🟢</li><li>Substituir o exemplo na primeira importação e fazer merge nas seguintes. 🟢</li><li>Buscar por código/descrição e limitar a renderização. 🟢</li><li>Abrir detalhe do produto e adicioná-lo a uma coleta. 🟢</li></ul><h2>Regras de Negócio</h2><ul><li>Produto = <code>{codigo: EAN-13, descricao}</code>. 🟢</li><li>Importação: cada linha = 13 primeiros caracteres (código, regex <code>^\d{13}$</code>) + descrição não vazia; senão a linha é ignorada e contada. 🟢</li><li>Arquivo lido em <code>ISO-8859-1</code>. 🟢</li><li>Primeira importação substitui o catálogo de exemplo (<code>catalogoEhExemplo=true</code>); depois merge por código (última ocorrência vence). 🟢</li><li>Renderização limitada a 120 itens, com "carregar mais" (+120). 🟢</li><li>Remover/restaurar catálogo é reversível via undo (1 nível). 🟢</li></ul><h2>Requisitos Funcionais</h2><table><thead><tr><th>ID</th><th>Requisito</th><th>Prioridade</th><th>Critério de Aceite</th></tr></thead><tbody><tr><td>RF-01</td><td>Catálogo de exemplo no primeiro uso</td><td>Must</td><td>Lista preenchida ao abrir vazio</td></tr><tr><td>RF-02</td><td>Importar <code>.txt</code> (EAN + descrição)</td><td>Must</td><td>Produtos válidos importados; inválidos ignorados</td></tr><tr><td>RF-03</td><td>Substituir exemplo na 1ª importação</td><td>Must</td><td><code>catalogoEhExemplo</code> vira false</td></tr><tr><td>RF-04</td><td>Merge por código nas demais importações</td><td>Must</td><td>Sem duplicar código; último vence</td></tr><tr><td>RF-05</td><td>Busca reativa</td><td>Should</td><td>Lista filtra por código/descrição</td></tr><tr><td>RF-06</td><td>Carregar mais itens</td><td>Should</td><td>+120 por clique</td></tr><tr><td>RF-07</td><td>Abrir detalhe e adicionar à coleta</td><td>Should</td><td>Item vai para coleta ativa</td></tr><tr><td>RF-08</td><td>Remover/restaurar catálogo com undo</td><td>Could</td><td>Ação reversível</td></tr></tbody></table><h2>Requisitos Não Funcionais</h2><table><thead><tr><th>Tipo</th><th>Requisito inferido</th><th>Evidência no código</th><th>Confiança</th></tr></thead><tbody><tr><td>Performance</td><td>Limite de 120 itens por render</td><td><code>HTML/index.html:1567</code></td><td>🟢</td></tr><tr><td>Compatibilidade</td><td>Leitura ISO-8859-1 para arquivos legados</td><td><code>HTML/index.html:4093</code></td><td>🟢</td></tr><tr><td>Integridade</td><td>Dedupe por código no merge</td><td><code>HTML/index.html:4082-4085</code></td><td>🟢</td></tr></tbody></table><h2>Critérios de Aceitação</h2><pre><code>Dado que o catálogo está vazio no primeiro uso
+Quando abro o app
+Então um catálogo de exemplo é carregado
+
+Dado que estou no catálogo
+Quando importo um arquivo com linhas "EAN13+descrição"
+Então os produtos válidos substituem o exemplo e os inválidos são ignorados
+
+Dado que o catálogo já é real
+Quando importo outro arquivo
+Então os produtos são mesclados por código
+
+Dado que a lista tem mais de 120 itens
+Quando abro o catálogo
+Então vejo 120 e posso carregar mais
+
+Dado que busco um termo
+Quando digito
+Então a lista filtra em tempo real</code></pre><h2>Prioridade (MoSCoW)</h2><table><thead><tr><th>Requisito</th><th>MoSCoW</th><th>Justificativa</th></tr></thead><tbody><tr><td>Importação</td><td>Must</td><td>Fonte real dos dados</td></tr><tr><td>Seed de exemplo</td><td>Must</td><td>Primeiro uso funcional</td></tr><tr><td>Merge/dedupe</td><td>Must</td><td>Evita duplicatas</td></tr><tr><td>Busca/paginação</td><td>Should</td><td>Performance e usabilidade</td></tr><tr><td>Detalhe/adicionar à coleta</td><td>Should</td><td>Conveniência</td></tr><tr><td>Undo de catálogo</td><td>Could</td><td>Recuperação de erro</td></tr></tbody></table><h2>Rastreabilidade de Código</h2><table><thead><tr><th>Arquivo</th><th>Função / Classe</th><th>Cobertura</th></tr></thead><tbody><tr><td><code>HTML/index.html</code></td><td><code>catalogoExemplo</code> (1887), <code>seedExemplo</code> (1955)</td><td>🟢</td></tr><tr><td><code>HTML/index.html</code></td><td><code>importarCatalogo</code> (4059), <code>handleChange</code> import (4057)</td><td>🟢</td></tr><tr><td><code>HTML/index.html</code></td><td><code>renderCatalogo</code> (3288), <code>abrirDrawerItem</code> (3761), <code>abrir-produto</code> (3854)</td><td>🟢</td></tr><tr><td><code>HTML/index.html</code></td><td><code>ACOES['abrir-catalogo']</code> (3839), <code>remover-catalogo-exemplo</code> (3840), <code>restaurar-catalogo</code> (3848), <code>catalogo-mais</code> (3853), <code>prod-add-coleta</code> (3867)</td><td>🟢</td></tr></tbody></table></div></details>
+    <details><summary>Design</summary><div data-section="design"><h2>Interface</h2><table><thead><tr><th>Símbolo</th><th>Assinatura</th><th>Retorno</th><th>Observação</th></tr></thead><tbody><tr><td><code>catalogoExemplo</code></td><td><code>()</code></td><td><code>Produto[]</code></td><td>Lista fixa de exemplo</td></tr><tr><td><code>seedExemplo</code></td><td><code>()</code></td><td><code>object</code></td><td>Estado inicial (catálogo + defaults)</td></tr><tr><td><code>importarCatalogo</code></td><td><code>(file: File)</code></td><td><code>void</code></td><td>Lê, parseia e mescla</td></tr><tr><td><code>renderCatalogo</code></td><td><code>()</code></td><td><code>string (HTML)</code></td><td>Lista + busca + ações</td></tr><tr><td><code>abrirDrawerItem</code></td><td><code>(cod: string)</code></td><td><code>void</code></td><td>Detalhe do produto na coleta</td></tr><tr><td><code>ACOES['abrir-produto']</code></td><td><code>(el)</code></td><td><code>void</code></td><td>Detalhe do produto no catálogo</td></tr><tr><td><code>ACOES['prod-add-coleta']</code></td><td><code>(el)</code></td><td><code>void</code></td><td>Adiciona à coleta ativa</td></tr></tbody></table><h2>Fluxo Principal</h2><ol><li><code>ACOES['abrir-catalogo']</code> (3839) → <code>state.tela='catalogo'</code>.</li><li><code>renderCatalogo</code> (3288) lista até <code>catalogoLimite</code> (120), filtrando por <code>catalogoBusca</code>.</li><li><code>input-catalogo-busca</code> (4022) atualiza busca e re-renderiza mantendo foco.</li><li>Importação: <code>input type=file</code> com <code>data-act="import-catalogo"</code> → <code>handleChange</code> (4057) → <code>importarCatalogo</code> (4059).</li><li><code>FileReader.readAsText(file,'ISO-8859-1')</code>; por linha: <code>slice(0,13)</code> (código) + <code>slice(13).trim()</code> (descrição).</li><li>Validação <code>^\d{13}$</code> + descrição não vazia; inválidas incrementam <code>ignoradas</code>.</li><li>Se <code>catalogoEhExemplo</code> → substitui; senão merge por mapa de código.</li><li><code>salvarImediato()</code> + <code>toast</code> + <code>render()</code>.</li></ol><h2>Fluxos Alternativos</h2><ul><li><strong>Nenhum produto válido:</strong> <code>toast('Nenhum produto válido encontrado')</code>, nada muda.</li><li><strong>Erro de leitura:</strong> <code>reader.onerror</code> → toast de erro.</li><li><strong>Catálogo vazio no boot:</strong> <code>inicializar</code> (4132) chama <code>seedExemplo</code>, preservando filial/gerente/empresa/whatsapp.</li><li><strong>Lista grande:</strong> botão "carregar mais" soma +120 ao limite (3853).</li></ul><h2>Dependências</h2><ul><li><strong>Persistência</strong> — <code>salvarImediato</code>.</li><li><strong>Coletas</strong> — <code>prod-add-coleta</code> usa <code>colecaoAtiva</code>.</li><li><strong>Domínio</strong> — <code>padEAN13</code> para exibir/ligar.</li></ul><h2>Decisões de Design Identificadas</h2><table><thead><tr><th>Decisão</th><th>Evidência no código</th><th>Confiança</th></tr></thead><tbody><tr><td>Formato de importação posicional (13 dígitos + texto)</td><td>4070-4074</td><td>🟢</td></tr><tr><td>Encoding ISO-8859-1</td><td>4093</td><td>🟢</td></tr><tr><td>Dedupe por código com "último vence"</td><td>4082-4085</td><td>🟢</td></tr><tr><td>Paginação por limite crescente</td><td>3853</td><td>🟢</td></tr></tbody></table><h2>Estado Interno</h2><p><code>state.catalogo</code> (Produto[]), <code>state.catalogoEhExemplo</code>, <code>state.catalogoBusca</code>, <code>state.catalogoLimite</code>, <code>ultimaAcao</code> (undo de catálogo).</p><h2>Observabilidade</h2><ul><li><code>toast</code> com contagem de importados/ignorados.</li><li>Sem logs remotos.</li></ul><h2>Riscos e Lacunas</h2><ul><li>🔴 Formato rígido: arquivos com separador (CSV) não são suportados.</li><li>🟡 <code>slice(0,13)</code> assume código no início da linha, sem trim.</li><li>🟡 Sem validação de dígito verificador do EAN.</li></ul></div></details>
+    <details><summary>Tasks</summary><div data-section="tasks"><h2>Pré-requisitos</h2><ul><li>[ ] Persistência (<code>salvarImediato</code>) disponível</li><li>[ ] <code>padEAN13</code> e <code>soDigitos</code> disponíveis</li></ul><h2>Tarefas</h2><ul><li>[ ] T-01, Implementar <code>catalogoExemplo</code> e <code>seedExemplo</code></li><li>Origem no legado: <code>HTML/index.html:1887-1987</code></li><li>Critério de pronto: catálogo inicial populado no primeiro uso</li><li>Confiança: 🟢</li></ul><ul><li>[ ] T-02, Implementar <code>importarCatalogo</code> (parser posicional)</li><li>Origem no legado: <code>HTML/index.html:4059-4095</code></li><li>Critério de pronto: linhas válidas importadas; inválidas contadas</li><li>Confiança: 🟢</li></ul><ul><li>[ ] T-03, Implementar substituição vs merge por código</li><li>Origem no legado: <code>HTML/index.html:4077-4086</code></li><li>Critério de pronto: 1ª importação substitui exemplo; demais mesclam</li><li>Confiança: 🟢</li></ul><ul><li>[ ] T-04, Implementar <code>renderCatalogo</code> com busca e limite</li><li>Origem no legado: <code>HTML/index.html:3288-3325</code></li><li>Critério de pronto: 120 itens por render; busca filtra</li><li>Confiança: 🟢</li></ul><ul><li>[ ] T-05, Implementar detalhe do produto e adicionar à coleta</li><li>Origem no legado: <code>HTML/index.html:3854-3881, 3761-3791</code></li><li>Critério de pronto: produto entra na coleta ativa</li><li>Confiança: 🟢</li></ul><ul><li>[ ] T-06, Implementar remover/restaurar com undo</li><li>Origem no legado: <code>HTML/index.html:3840-3852, 3438-3442</code></li><li>Critério de pronto: ações reversíveis por 1 nível</li><li>Confiança: 🟢</li></ul><h2>Tarefas de Teste</h2><ul><li>[ ] TT-01, Importar arquivo válido substitui exemplo</li><li>[ ] TT-02, Importar segundo arquivo faz merge sem duplicar</li><li>[ ] TT-03, Linhas inválidas são ignoradas e contadas</li><li>[ ] TT-04, Busca filtra por código e descrição</li><li>[ ] TT-05, Adicionar produto à coleta ativa</li></ul><h2>Tarefas de Migração de Dados (se aplicável)</h2><ul><li>[ ] TM-01, Garantir <code>catalogo</code>/<code>catalogoEhExemplo</code> na migração v10/v11→v12</li><li>Origem no legado: <code>HTML/index.html:1590-1602</code></li></ul><h2>Ordem Sugerida</h2><ol><li>T-01 (seed)</li><li>T-02..T-03 (importação)</li><li>T-04..T-06 (UI e ações)</li></ol><h2>Lacunas Pendentes (🔴)</h2><ul><li>Suportar CSV/outros separadores?</li><li>Validar DV do EAN-13?</li></ul></div></details>
+  </section>
+</article>
+        </div>
+    </main>
+
+    <aside class="reversa-doc-sidebar" aria-label="Controles" data-page="feature-catalogo-produtos">
+        
+    </aside>
+
+    <footer class="reversa-doc-footer">
+        <span class="reversa-doc-footer-text">
+            Gerado por Reversa em <time datetime="2026-11-29T01:23:21.361Z">28/11/2026, 22:23:21</time>
+        </span>
+        <span class="reversa-doc-footer-sep" aria-hidden="true">·</span>
+        <a href="../_reversa_sdd/catalogo-produtos/requirements.md" class="reversa-doc-source-link">Fonte em markdown</a>
+    </footer>
+
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/nav.js"></script>
+    <script src="assets/js/sidebar.js"></script>
+    
+</body>
+</html>

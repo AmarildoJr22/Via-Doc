@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-29T01:16:07.267Z",
+  "sddRoot": "_reversa_sdd",
+  "specs": [
+    {
+      "id": "catalogo-produtos",
+      "slug": "catalogo-produtos",
+      "path": "_reversa_sdd/catalogo-produtos",
+      "files": {
+        "requirements": true,
+        "design": true,
+        "tasks": true
+      },
+      "rf": 8
+    },
+    {
+      "id": "coletas",
+      "slug": "coletas",
+      "path": "_reversa_sdd/coletas",
+      "files": {
+        "requirements": true,
+        "design": true,
+        "tasks": true
+      },
+      "rf": 16
+    },
+    {
+      "id": "compartilhamento-whatsapp",
+      "slug": "compartilhamento-whatsapp",
+      "path": "_reversa_sdd/compartilhamento-whatsapp",
+      "files": {
+        "requirements": true,
+        "design": true,
+        "tasks": true
+      },
+      "rf": 6
+    },
+    {
+      "id": "configuracao-empresa",
+      "slug": "configuracao-empresa",
+      "path": "_reversa_sdd/configuracao-empresa",
+      "files": {
+        "requirements": true,
+        "design": true,
+        "tasks": true
+      },
+      "rf": 9
+    },
+    {
+      "id": "historico",
+      "slug": "historico",
+      "path": "_reversa_sdd/historico",
+      "files": {
+        "requirements": true,
+        "design": true,
+        "tasks": true
+      },
+      "rf": 10
+    },
+    {
+      "id": "notas-fiscais",
+      "slug": "notas-fiscais",
+      "path": "_reversa_sdd/notas-fiscais",
+      "files": {
+        "requirements": true,
+        "design": true,
+        "tasks": true
+      },
+      "rf": 9
+    },
+    {
+      "id": "pwa-offline",
+      "slug": "pwa-offline",
+      "path": "_reversa_sdd/pwa-offline",
+      "files": {
+        "requirements": true,
+        "design": true,
+        "tasks": true
+      },
+      "rf": 8
+    },
+    {
+      "id": "scanner-codigos",
+      "slug": "scanner-codigos",
+      "path": "_reversa_sdd/scanner-codigos",
+      "files": {
+        "requirements": true,
+        "design": true,
+        "tasks": true
+      },
+      "rf": 9
+    }
+  ]
+}

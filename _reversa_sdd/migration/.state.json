@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "startedAt": "2026-12-13T20:18:50-03:00",
+  "lastCheckpoint": "2026-12-13T20:32:15-03:00",
+  "completedAgents": ["paradigm_advisor", "curator", "strategist", "designer", "screen_translator", "inspector"],
+  "pendingAgents": [],
+  "currentAgent": {
+    "agent": null,
+    "phase": null,
+    "status": "complete",
+    "topologyApproved": true,
+    "screenModeApproved": true
+  },
+  "pendingDecisions": [],
+  "artifacts": {
+    "paradigm_decision.md": "sha256:69750345c3501da00f442e12f9de4a109cc8373ca145d9afc2b1eb4a9b2a0373",
+    "target_business_rules.md": "sha256:13a8e91cb15bab59c1a18fd3c014d6342bbd1805be2bbbced39695bd5d163d03",
+    "discard_log.md": "sha256:bb3af19353eceeac14feba087f5c8c467a488665d7a82a51d5411dbcc3b0d690",
+    "ambiguity_log.md": "sha256:4bcd2261655d9a94d6e0995cd990dc04b6dd7539c58fbcc0ea30fa87186c4d66",
+    "migration_strategy.md": "sha256:fcbeda786b7ee2ffbc6fdd9527eef5cb6da78383b6371147d509e492750861b9",
+    "risk_register.md": "sha256:7215b73c3b8f191f77685aefb36c13f3390d20354da0dffb096978bdd93f41f7",
+    "cutover_plan.md": "sha256:7a5eb6182ab32aa9a5b282249e6a0f0d5559f645e55d8ecd42ef7f968af7e70b"
+  },
+  "auto": false,
+  "engine": "opencode",
+  "reversaVersion": "desconhecida",
+  "briefPath": "_reversa_sdd/migration/migration_brief.md",
+  "expectedLegacyArtifacts": "references/expected_legacy_artifacts.yaml"
+}

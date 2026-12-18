@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feature: compartilhamento-whatsapp | Via Documentos Metro Edition</title>
+
+    <!-- Meta-tags do Reversa para auto-discovery -->
+    <meta name="reversa-category" content="diagram">
+    <meta name="reversa-template" content="feature">
+    <meta name="reversa-source-md" content="../_reversa_sdd/compartilhamento-whatsapp/requirements.md">
+    <meta name="reversa-producer-agent" content="reversa-docs-storyteller">
+    <meta name="reversa-generated-at" content="2026-11-29T01:23:21.361Z">
+    <meta name="reversa-schema-version" content="1">
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/pages.css">
+    
+</head>
+<body data-style="sober" data-page="feature-compartilhamento-whatsapp">
+
+    <header class="reversa-doc-header">
+        <a class="reversa-doc-logo" href="index.html" aria-label="Início">
+            <span class="seal" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Selo generativo"><rect width="64" height="64" fill="#f5f3ee"/><polygon points="13.53,10.75 41.17,5.37 59.64,26.63 50.47,53.25 22.83,58.63 4.36,37.37" fill="none" stroke="#3d4a5c" stroke-width="0.77" stroke-linejoin="round" opacity="1.00"/><polygon points="20.19,14.49 41.26,13.02 53.07,30.53 43.81,49.51 22.74,50.98 10.93,33.47" fill="none" stroke="#7c8a99" stroke-width="1.08" stroke-linejoin="round" opacity="0.85"/><polygon points="25.61,19.45 39.67,20.19 46.06,32.74 38.39,44.55 24.33,43.81 17.94,31.26" fill="none" stroke="#a06b4a" stroke-width="1.38" stroke-linejoin="round" opacity="0.70"/><circle cx="32" cy="32" r="3.84" fill="#1e2937"/></svg></span>
+            <span class="project-name">Via Documentos Metro Edition</span>
+        </a>
+        <nav class="reversa-doc-nav" aria-label="Seções da documentação">
+            <a href="index.html" data-page-id="index">Visão geral</a><a href="arquitetura.html" data-page-id="arquitetura">Arquitetura 3D</a><a href="modulos.html" data-page-id="modulos">Módulos</a><a href="metricas.html" data-page-id="metricas">Métricas</a><a href="glossario.html" data-page-id="glossario">Glossário</a><a href="deck.html" data-page-id="deck">Deck</a>
+        </nav>
+        <div class="reversa-doc-toolbar">
+            <button type="button" class="theme-toggle" aria-label="Alternar tema">
+                <span class="theme-toggle-label">Tema</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="reversa-doc-main" role="main">
+        <div class="reversa-doc-payload">
+            <h1 class="reversa-doc-title">Feature: compartilhamento-whatsapp</h1>
+            
+<article class="reversa-doc-feature">
+  <section class="reversa-doc-feature-tldr">
+    <h2>TL;DR</h2>
+    <p><strong>compartilhamento-whatsapp</strong> &middot; 6 requisito(s) funcional(is). Fonte: <code>_reversa_sdd/compartilhamento-whatsapp/</code>.</p>
+  </section>
+  <section class="reversa-doc-feature-accordion">
+    <details open><summary>Requisitos</summary><div data-section="requirements"><h2>Visão Geral</h2><p>Entrega os registros (notas e coletas) ao responsável sem backend: compartilha texto e arquivo <code>.txt</code> via Web Share API e, quando indisponível, baixa o arquivo e abre um deep link <code>wa.me</code> com a mensagem. 🟢</p><h2>Responsabilidades</h2><ul><li>Montar a mensagem formatada de cada fluxo (nota, devolução, validade). 🟢</li><li>Compartilhar com anexo quando suportado (<code>navigator.canShare</code>). 🟢</li><li>Fazer fallback: download do <code>.txt</code> + <code>wa.me?text=</code>. 🟢</li><li>Copiar texto para a área de transferência. 🟢</li><li>Registrar o resultado do envio. 🟢</li></ul><h2>Regras de Negócio</h2><ul><li>Destino do WhatsApp vem do cadastro (<code>state.whatsapp</code>, só dígitos); vazio → <code>wa.me/?text=</code>. 🟢</li><li>Anexo só quando <code>canShare({files})</code> for verdadeiro; senão fallback. 🟢</li><li><code>AbortError</code> (cancelamento) não é tratado como falha nem como sucesso. 🟢</li><li>Notas usam share <strong>sem anexo</strong> (apenas texto). 🟢</li><li>Coletas usam share <strong>com anexo <code>.txt</code></strong>. 🟢</li><li>Nome do arquivo e conteúdo vêm de <code>nomeArquivoColeta</code>/<code>conteudoArquivoCol</code>. 🟢</li></ul><h2>Requisitos Funcionais</h2><table><thead><tr><th>ID</th><th>Requisito</th><th>Prioridade</th><th>Critério de Aceite</th></tr></thead><tbody><tr><td>RF-01</td><td>Compartilhar coletas com anexo</td><td>Must</td><td>Share com arquivo quando suportado</td></tr><tr><td>RF-02</td><td>Fallback download + <code>wa.me</code></td><td>Must</td><td>Arquivo baixa e WhatsApp abre</td></tr><tr><td>RF-03</td><td>Enviar nota (texto)</td><td>Must</td><td>Share de texto ou <code>wa.me</code></td></tr><tr><td>RF-04</td><td>Copiar texto</td><td>Should</td><td>Texto na área de transferência</td></tr><tr><td>RF-05</td><td>Registrar resultado do envio</td><td>Must</td><td><code>resultadoEnvio</code> preenchido</td></tr><tr><td>RF-06</td><td>Normalizar número de WhatsApp</td><td>Must</td><td>Apenas dígitos no link</td></tr></tbody></table><h2>Requisitos Não Funcionais</h2><table><thead><tr><th>Tipo</th><th>Requisito inferido</th><th>Evidência no código</th><th>Confiança</th></tr></thead><tbody><tr><td>Disponibilidade</td><td>Fallback encadeado share→download→wa.me</td><td><code>HTML/index.html:2108-2130</code></td><td>🟢</td></tr><tr><td>Compatibilidade</td><td><code>URL.revokeObjectURL</code> após 1.5s evita vazamento</td><td><code>HTML/index.html:2104</code></td><td>🟢</td></tr><tr><td>Segurança</td><td>Sem anexos de dados sensíveis além do registro operacional</td><td><code>HTML/index.html:2108</code></td><td>🟢</td></tr></tbody></table><h2>Critérios de Aceitação</h2><pre><code>Dado que o dispositivo suporta share com arquivos
+Quando envio uma coleta
+Então o menu de compartilhamento abre com o texto e o .txt anexados
+
+Dado que o share com anexo não é suportado
+Quando envio uma coleta
+Então o .txt é baixado e o WhatsApp abre com a mensagem
+
+Dado que o usuário cancela o compartilhamento
+Quando o share é abortado
+Então nada é salvo no histórico e resultadoEnvio indica cancelado
+
+Dado um WhatsApp cadastrado
+Quando envio
+Então o link wa.me usa apenas os dígitos do número</code></pre><h2>Prioridade (MoSCoW)</h2><table><thead><tr><th>Requisito</th><th>MoSCoW</th><th>Justificativa</th></tr></thead><tbody><tr><td>Share com anexo</td><td>Must</td><td>Canal principal</td></tr><tr><td>Fallback download+wa.me</td><td>Must</td><td>Garante entrega</td></tr><tr><td>Enviar nota</td><td>Must</td><td>Fluxo de nota depende</td></tr><tr><td>Copiar texto</td><td>Should</td><td>Alternativa manual</td></tr><tr><td>Registrar resultado</td><td>Must</td><td>Feedback e histórico</td></tr></tbody></table><h2>Rastreabilidade de Código</h2><table><thead><tr><th>Arquivo</th><th>Função / Classe</th><th>Cobertura</th></tr></thead><tbody><tr><td><code>HTML/index.html</code></td><td><code>linkWhatsApp</code> (2092), <code>baixarArquivo</code> (2097), <code>compartilharComAnexo</code> (2108), <code>planoB</code> (2125)</td><td>🟢</td></tr><tr><td><code>HTML/index.html</code></td><td><code>enviarNota</code> (2131), <code>copiarTexto</code> (3906), <code>copiarFallback</code> (3912)</td><td>🟢</td></tr><tr><td><code>HTML/index.html</code></td><td><code>msgNota</code> (2059), <code>msgDevolucao</code> (2011), <code>msgValidade</code> (2038)</td><td>🟢</td></tr></tbody></table></div></details>
+    <details><summary>Design</summary><div data-section="design"><h2>Interface</h2><table><thead><tr><th>Símbolo</th><th>Assinatura</th><th>Retorno</th><th>Observação</th></tr></thead><tbody><tr><td><code>linkWhatsApp</code></td><td><code>(texto: string)</code></td><td><code>string</code></td><td><code>https://wa.me/&lt;dígitos&gt;?text=...</code></td></tr><tr><td><code>baixarArquivo</code></td><td><code>(nome, conteudo, mime?)</code></td><td><code>boolean</code></td><td>Blob + <code>&lt;a download&gt;</code></td></tr><tr><td><code>compartilharComAnexo</code></td><td><code>(texto, nome, conteudo, onDone)</code></td><td><code>void</code></td><td>Share c/ arquivo → planoB</td></tr><tr><td><code>planoB</code></td><td><code>(texto, nome, conteudo, onDone)</code></td><td><code>void</code></td><td>Download + <code>wa.me</code></td></tr><tr><td><code>enviarNota</code></td><td><code>(texto, onDone)</code></td><td><code>void</code></td><td>Share texto → <code>wa.me</code></td></tr><tr><td><code>copiarTexto</code> / <code>copiarFallback</code></td><td><code>(txt)</code></td><td><code>void</code></td><td>Clipboard API + fallback</td></tr></tbody></table><h2>Fluxo Principal</h2><ol><li>A coleta prepara <code>envioAtual</code> (texto, nome, conteúdo) ao entrar na revisão.</li><li><code>ACOES['coleta-enviar']</code> (3716) chama <code>compartilharComAnexo</code>.</li><li><code>compartilharComAnexo</code> (2108): cria <code>File</code> do conteúdo; se <code>canShare({files})</code>, chama <code>navigator.share</code> com arquivo.</li><li>Sucesso → <code>onDone({ok:true, via:'anexo'})</code>; <code>AbortError</code> → <code>onDone({cancelado:true})</code>; erro → <code>planoB</code>.</li><li><code>planoB</code> (2125): baixa <code>.txt</code> e <code>location.href = linkWhatsApp(texto)</code>.</li><li>Nota: <code>enviarNota</code> (2131) usa <code>navigator.share({text})</code> ou <code>wa.me</code>.</li></ol><h2>Fluxos Alternativos</h2><ul><li><strong>Sem <code>navigator.share</code>:</strong> <code>planoB</code> imediato.</li><li><strong><code>canShare</code> falso:</strong> <code>planoB</code>.</li><li><strong>Exceção no <code>share</code>:</strong> <code>planoB</code>.</li><li><strong>Clipboard indisponível:</strong> <code>copiarFallback</code> via <code>execCommand</code> (3912).</li></ul><h2>Dependências</h2><ul><li><strong>Mensagens</strong> — <code>msgNota</code>/<code>msgDevolucao</code>/<code>msgValidade</code>.</li><li><strong>Coletas/Notas</strong> — consumidores.</li><li><strong>Navegador</strong> — Web Share, Clipboard, Blob.</li></ul><h2>Decisões de Design Identificadas</h2><table><thead><tr><th>Decisão</th><th>Evidência no código</th><th>Confiança</th></tr></thead><tbody><tr><td>Sem backend; entrega via share/deep link (ver ADR 004)</td><td>2108-2146</td><td>🟢</td></tr><tr><td>Fallback em cascata com <code>onDone</code> unificado</td><td>2108-2130</td><td>🟢</td></tr><tr><td>Anexo <code>.txt</code> apenas para coletas</td><td>2108, 2131</td><td>🟢</td></tr><tr><td>Número do WhatsApp só com dígitos</td><td>2093</td><td>🟢</td></tr></tbody></table><h2>Estado Interno</h2><p><code>state.whatsapp</code>, <code>state.resultadoEnvio</code>, <code>envioAtual</code> (transitório: <code>{tipo, texto, nome, conteudo}</code>).</p><h2>Observabilidade</h2><ul><li><code>toast</code> de sucesso/erro; <code>resultadoEnvio</code> exibido na tela de enviado.</li></ul><h2>Riscos e Lacunas</h2><ul><li>🔴 Sem confirmação real de entrega (não há callback do WhatsApp).</li><li>🟡 <code>wa.me</code> depende de o app do WhatsApp estar instalado.</li><li>🟡 Sem suporte a múltiplos destinatários.</li></ul></div></details>
+    <details><summary>Tasks</summary><div data-section="tasks"><h2>Pré-requisitos</h2><ul><li>[ ] Mensagens (<code>msgNota</code>/<code>msgDevolucao</code>/<code>msgValidade</code>) disponíveis</li><li>[ ] <code>nomeArquivoColeta</code>/<code>conteudoArquivoCol</code> disponíveis</li></ul><h2>Tarefas</h2><ul><li>[ ] T-01, Implementar <code>linkWhatsApp</code></li><li>Origem no legado: <code>HTML/index.html:2092-2095</code></li><li>Critério de pronto: link com dígitos do cadastro e texto URL-encoded</li><li>Confiança: 🟢</li></ul><ul><li>[ ] T-02, Implementar <code>baixarArquivo</code> (Blob + revoke)</li><li>Origem no legado: <code>HTML/index.html:2097-2107</code></li><li>Critério de pronto: arquivo baixado; URL revogada após 1.5s</li><li>Confiança: 🟢</li></ul><ul><li>[ ] T-03, Implementar <code>compartilharComAnexo</code> (share c/ arquivo → planoB)</li><li>Origem no legado: <code>HTML/index.html:2108-2124</code></li><li>Critério de pronto: <code>canShare</code> decide; AbortError tratado</li><li>Confiança: 🟢</li></ul><ul><li>[ ] T-04, Implementar <code>planoB</code> (download + <code>wa.me</code>)</li><li>Origem no legado: <code>HTML/index.html:2125-2130</code></li><li>Critério de pronto: baixa e abre WhatsApp</li><li>Confiança: 🟢</li></ul><ul><li>[ ] T-05, Implementar <code>enviarNota</code> (share texto → <code>wa.me</code>)</li><li>Origem no legado: <code>HTML/index.html:2131-2146</code></li><li>Critério de pronto: envia texto ou abre WhatsApp</li><li>Confiança: 🟢</li></ul><ul><li>[ ] T-06, Implementar <code>copiarTexto</code>/<code>copiarFallback</code></li><li>Origem no legado: <code>HTML/index.html:3906-3953</code></li><li>Critério de pronto: copia via Clipboard API com fallback</li><li>Confiança: 🟢</li></ul><ul><li>[ ] T-07, Integrar resultado ao fluxo (<code>resultadoEnvio</code>, histórico)</li><li>Origem no legado: <code>HTML/index.html:3716-3731</code></li><li>Critério de pronto: sucesso salva; cancelado não salva</li><li>Confiança: 🟢</li></ul><h2>Tarefas de Teste</h2><ul><li>[ ] TT-01, Share com anexo entrega texto + arquivo</li><li>[ ] TT-02, Fallback baixa <code>.txt</code> e abre <code>wa.me</code></li><li>[ ] TT-03, Cancelamento não salva no histórico</li><li>[ ] TT-04, Sem número cadastrado abre <code>wa.me/?text=</code></li><li>[ ] TT-05, Copiar texto funciona com e sem Clipboard API</li></ul><h2>Tarefas de Migração de Dados (se aplicável)</h2><ul><li>n/a</li></ul><h2>Ordem Sugerida</h2><ol><li>T-01..T-02 (primitivas)</li><li>T-03..T-05 (envio)</li><li>T-06..T-07 (copiar e integrar)</li></ol><h2>Lacunas Pendentes (🔴)</h2><ul><li>Confirmar entrega (sem callback do WhatsApp)?</li><li>Suportar múltiplos destinatários / grupo?</li></ul></div></details>
+  </section>
+</article>
+        </div>
+    </main>
+
+    <aside class="reversa-doc-sidebar" aria-label="Controles" data-page="feature-compartilhamento-whatsapp">
+        
+    </aside>
+
+    <footer class="reversa-doc-footer">
+        <span class="reversa-doc-footer-text">
+            Gerado por Reversa em <time datetime="2026-11-29T01:23:21.361Z">28/11/2026, 22:23:21</time>
+        </span>
+        <span class="reversa-doc-footer-sep" aria-hidden="true">·</span>
+        <a href="../_reversa_sdd/compartilhamento-whatsapp/requirements.md" class="reversa-doc-source-link">Fonte em markdown</a>
+    </footer>
+
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/nav.js"></script>
+    <script src="assets/js/sidebar.js"></script>
+    
+</body>
+</html>

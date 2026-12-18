@@ -1,0 +1,206 @@
+/*
+ * pages.css - estilos do payload das paginas do mini-site Reversa Docs.
+ * Complementa style.css (chassis). Usa apenas variaveis --reversa-*.
+ * Estilo: sober (sobrio tecnico).
+ */
+
+/* ---------- utilitarios ---------- */
+.reversa-doc-note {
+    font-size: var(--reversa-font-size-sm);
+    color: var(--reversa-fg-muted);
+    border-left: 3px solid var(--reversa-border);
+    padding-left: var(--reversa-space-md);
+    margin-top: var(--reversa-space-lg);
+}
+.reversa-doc-empty-hint { color: var(--reversa-fg-muted); font-style: italic; }
+
+/* tabelas renderizadas do markdown */
+.reversa-doc-payload table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: var(--reversa-space-md) 0;
+    font-size: var(--reversa-font-size-sm);
+}
+.reversa-doc-payload th,
+.reversa-doc-payload td {
+    border: 1px solid var(--reversa-border);
+    padding: var(--reversa-space-sm);
+    text-align: left;
+    vertical-align: top;
+}
+.reversa-doc-payload thead th {
+    background: var(--reversa-surface-hover);
+    color: var(--reversa-fg);
+}
+.reversa-doc-payload tbody tr:nth-child(even) { background: var(--reversa-surface-hover); }
+.reversa-doc-payload blockquote {
+    border-left: 3px solid var(--reversa-accent);
+    margin: var(--reversa-space-md) 0;
+    padding-left: var(--reversa-space-md);
+    color: var(--reversa-fg-muted);
+}
+
+/* ---------- hero / index ---------- */
+.reversa-doc-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--reversa-space-sm);
+    padding: var(--reversa-space-lg) 0;
+    border-bottom: 1px solid var(--reversa-border);
+    margin-bottom: var(--reversa-space-lg);
+}
+.reversa-doc-hero-seal svg,
+.reversa-doc-hero-seal img {
+    width: 132px;
+    height: 132px;
+}
+.reversa-doc-hero-title { margin: 0; }
+.reversa-doc-hero-tagline { margin: 0; color: var(--reversa-fg-muted); max-width: 62ch; }
+
+.reversa-doc-summary { margin-top: var(--reversa-space-xl); }
+.reversa-doc-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: var(--reversa-space-md);
+}
+.reversa-doc-card {
+    display: block;
+    border: 1px solid var(--reversa-border);
+    border-radius: var(--reversa-radius);
+    padding: var(--reversa-space-md);
+    background: var(--reversa-surface);
+    color: var(--reversa-fg);
+}
+.reversa-doc-card:hover,
+.reversa-doc-card:focus {
+    background: var(--reversa-surface-hover);
+    text-decoration: none;
+    border-color: var(--reversa-accent);
+}
+.reversa-doc-card h3 { margin: 0 0 var(--reversa-space-xs); font-size: var(--reversa-font-size-base); }
+.reversa-doc-card p { margin: 0; font-size: var(--reversa-font-size-sm); color: var(--reversa-fg-muted); }
+
+/* ---------- estagios 3D / grafo ---------- */
+.reversa-doc-3d-stage,
+.reversa-doc-graph-stage {
+    position: relative;
+    width: 100%;
+    min-height: 60vh;
+    border: 1px solid var(--reversa-border);
+    border-radius: var(--reversa-radius);
+    overflow: hidden;
+    background: var(--reversa-surface);
+}
+.reversa-doc-three-canvas,
+.reversa-doc-d3-canvas {
+    display: block;
+    width: 100%;
+    height: 60vh;
+    min-height: 420px;
+}
+.reversa-doc-three-canvas canvas { width: 100% !important; height: 100% !important; }
+.reversa-doc-3d-loader {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--reversa-fg-muted);
+    font-size: var(--reversa-font-size-sm);
+}
+.reversa-doc-3d-legend,
+.reversa-doc-graph-legend {
+    margin-top: var(--reversa-space-md);
+    font-size: var(--reversa-font-size-sm);
+    color: var(--reversa-fg-muted);
+}
+.reversa-doc-3d-legend ul,
+.reversa-doc-graph-legend ul { margin: var(--reversa-space-sm) 0 0; }
+
+/* ---------- dashboards de metricas ---------- */
+.reversa-doc-dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: var(--reversa-space-md);
+}
+.reversa-doc-chart {
+    border: 1px solid var(--reversa-border);
+    border-radius: var(--reversa-radius);
+    padding: var(--reversa-space-md);
+    background: var(--reversa-surface);
+}
+.reversa-doc-chart > h2 { margin-top: 0; font-size: var(--reversa-font-size-h3); }
+.reversa-doc-chart > div { min-height: 260px; }
+#files-table table { margin: 0; }
+
+/* ---------- glossario ---------- */
+.reversa-doc-glossary-header { margin-bottom: var(--reversa-space-md); }
+#glossary-search {
+    width: 100%;
+    max-width: 420px;
+    padding: var(--reversa-space-sm) var(--reversa-space-md);
+    border: 1px solid var(--reversa-border);
+    border-radius: var(--reversa-radius);
+    background: var(--reversa-surface);
+    color: var(--reversa-fg);
+    font: inherit;
+}
+.reversa-doc-glossary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--reversa-space-md);
+}
+.reversa-doc-glossary-card {
+    border: 1px solid var(--reversa-border);
+    border-left: 3px solid var(--reversa-accent);
+    border-radius: var(--reversa-radius);
+    padding: var(--reversa-space-md);
+    background: var(--reversa-surface);
+}
+.reversa-doc-glossary-card h3 { margin: 0 0 var(--reversa-space-xs); font-size: var(--reversa-font-size-base); }
+.reversa-doc-glossary-card p { margin: 0; font-size: var(--reversa-font-size-sm); color: var(--reversa-fg-muted); }
+
+/* ---------- deck ---------- */
+.reversa-doc-deck { display: flex; flex-direction: column; gap: var(--reversa-space-md); }
+.reversa-doc-deck-slides { list-style: none; margin: 0; padding: 0; }
+.reversa-doc-deck-slide {
+    display: none;
+    min-height: 52vh;
+    border: 1px solid var(--reversa-border);
+    border-radius: var(--reversa-radius);
+    padding: var(--reversa-space-xl);
+    background: var(--reversa-surface);
+}
+.reversa-doc-deck-slide.is-active { display: block; }
+.reversa-doc-deck-slide h2 { margin-top: 0; }
+.reversa-doc-deck-nav { display: flex; align-items: center; gap: var(--reversa-space-md); }
+.reversa-doc-deck-counter { font-size: var(--reversa-font-size-sm); color: var(--reversa-fg-muted); }
+.reversa-doc-deck-list { margin: 0; padding-left: var(--reversa-space-lg); }
+.reversa-doc-deck-slide .reversa-doc-hero-seal svg { width: 96px; height: 96px; }
+
+/* ---------- paginas de feature ---------- */
+.reversa-doc-feature { display: flex; flex-direction: column; gap: var(--reversa-space-lg); }
+.reversa-doc-feature-tldr {
+    border: 1px solid var(--reversa-border);
+    border-left: 3px solid var(--reversa-accent);
+    border-radius: var(--reversa-radius);
+    padding: var(--reversa-space-md);
+    background: var(--reversa-surface-hover);
+}
+.reversa-doc-feature-tldr h2 { margin-top: 0; font-size: var(--reversa-font-size-h3); }
+.reversa-doc-feature-tldr p { margin: 0; }
+.reversa-doc-feature-accordion details {
+    border: 1px solid var(--reversa-border);
+    border-radius: var(--reversa-radius);
+    margin-bottom: var(--reversa-space-sm);
+    background: var(--reversa-surface);
+}
+.reversa-doc-feature-accordion summary {
+    cursor: pointer;
+    padding: var(--reversa-space-md);
+    font-weight: 600;
+}
+.reversa-doc-feature-accordion details > div { padding: 0 var(--reversa-space-md) var(--reversa-space-md); }
+.reversa-doc-feature-accordion details > div > h1:first-child,
+.reversa-doc-feature-accordion details > div > h2:first-child { margin-top: var(--reversa-space-sm); }

@@ -1,0 +1,53 @@
+# golden/manifest.yaml
+#
+# Manifesto dos golden files emitidos pelo Screen Translator.
+# Em v1 a captura automatizada é OQ-02 (não implementada): o usuário roda manualmente.
+# Nenhum golden foi capturado nesta execução; `present: false` em todas as telas.
+
+schemaVersion: 1
+generatedAt: 2026-12-13T20:41:00-03:00
+reversa:
+  version: "desconhecida"
+producedBy: screen-translator
+sourcePlatform: html-legacy
+targetPlatform: web-pwa
+oracleAvailable: true
+oracleHash: null
+oracleCommand: "emulador Android 37 (Medium_Phone_API_37.0) + adb shell screencap -p /sdcard/<tela>.png && adb pull /sdcard/<tela>.png"
+
+normalizationRules:
+  - lineEndings: "\n"
+  - trimTrailingSpaces: false
+  - stripAnsiColors: false
+  - normalizeUtf8: true
+  - injectClock: "2026-01-01T00:00:00Z"
+  - seedRandom: 42
+
+screens:
+  - { name: abertura, legacyOrigin: "teste-E:5189", capture: { command: "abrir o APK e capturar a tela de abertura", expectedExitCode: 0, determinismStrategy: "estado limpo de licença" }, file: "abertura.png", format: "png", present: false, captureBy: null, capturedAt: null, sha256: null, deviations: [DEV-001, DEV-002, DEV-003] }
+  - { name: licenca-modal, legacyOrigin: "teste-E:5153", capture: { command: "abrir abertura sem licença válida", expectedExitCode: 0, determinismStrategy: "licença inválida fixa" }, file: "licenca-modal.png", format: "png", present: false, captureBy: null, capturedAt: null, sha256: null, deviations: [DEV-001, DEV-002, DEV-003] }
+  - { name: home, legacyOrigin: "teste-E:2886", capture: { command: "abrir home com cadastro preenchido", expectedExitCode: 0, determinismStrategy: "dados fixos de teste" }, file: "home.png", format: "png", present: false, captureBy: null, capturedAt: null, sha256: null, deviations: [DEV-001, DEV-002, DEV-003] }
+  - { name: cadastros-lista, legacyOrigin: "teste-E:2991", capture: { command: "abrir configuração", expectedExitCode: 0, determinismStrategy: "dados fixos" }, file: "cadastros-lista.png", format: "png", present: false, captureBy: null, capturedAt: null, sha256: null, deviations: [DEV-001, DEV-002, DEV-003] }
+  - { name: notas-chave, legacyOrigin: "teste-E:3200", capture: { command: "abrir notas passo 1", expectedExitCode: 0, determinismStrategy: "campo vazio" }, file: "notas-chave.png", format: "png", present: false, captureBy: null, capturedAt: null, sha256: null, deviations: [DEV-001, DEV-002, DEV-003] }
+  - { name: notas-dados, legacyOrigin: "teste-E:3235", capture: { command: "avançar com chave válida", expectedExitCode: 0, determinismStrategy: "chave fixa" }, file: "notas-dados.png", format: "png", present: false, captureBy: null, capturedAt: null, sha256: null, deviations: [DEV-001, DEV-002, DEV-003] }
+  - { name: notas-revisar, legacyOrigin: "teste-E:3323", capture: { command: "avançar para revisão", expectedExitCode: 0, determinismStrategy: "dados fixos" }, file: "notas-revisar.png", format: "png", present: false, captureBy: null, capturedAt: null, sha256: null, deviations: [DEV-001, DEV-002, DEV-003] }
+  - { name: notas-enviado, legacyOrigin: "teste-E:3401", capture: { command: "enviar/cancelar nota", expectedExitCode: 0, determinismStrategy: "resultado fixo" }, file: "notas-enviado.png", format: "png", present: false, captureBy: null, capturedAt: null, sha256: null, deviations: [DEV-001, DEV-002, DEV-003] }
+  - { name: coleta-menu, legacyOrigin: "teste-E:3433", capture: { command: "abrir coletas", expectedExitCode: 0, determinismStrategy: "sem coleta ativa" }, file: "coleta-menu.png", format: "png", present: false, captureBy: null, capturedAt: null, sha256: null, deviations: [DEV-001, DEV-002, DEV-003] }
+  - { name: coleta-itens, legacyOrigin: "teste-E:3470", capture: { command: "iniciar inventário com 3 itens", expectedExitCode: 0, determinismStrategy: "itens fixos" }, file: "coleta-itens.png", format: "png", present: false, captureBy: null, capturedAt: null, sha256: null, deviations: [DEV-001, DEV-002, DEV-003] }
+  - { name: coleta-revisar, legacyOrigin: "teste-E:3700", capture: { command: "revisar coleta", expectedExitCode: 0, determinismStrategy: "itens fixos" }, file: "coleta-revisar.png", format: "png", present: false, captureBy: null, capturedAt: null, sha256: null, deviations: [DEV-001, DEV-002, DEV-003] }
+  - { name: coleta-enviado, legacyOrigin: "teste-E:3805", capture: { command: "salvar coleta", expectedExitCode: 0, determinismStrategy: "protocolo mascarado" }, file: "coleta-enviado.png", format: "png", present: false, captureBy: null, capturedAt: null, sha256: null, deviations: [DEV-001, DEV-002, DEV-003] }
+  - { name: catalogo, legacyOrigin: "teste-E:3843", capture: { command: "abrir catálogo", expectedExitCode: 0, determinismStrategy: "catálogo fixo" }, file: "catalogo.png", format: "png", present: false, captureBy: null, capturedAt: null, sha256: null, deviations: [DEV-001, DEV-002, DEV-003] }
+  - { name: historico, legacyOrigin: "teste-E:3877", capture: { command: "abrir histórico", expectedExitCode: 0, determinismStrategy: "registros fixos" }, file: "historico.png", format: "png", present: false, captureBy: null, capturedAt: null, sha256: null, deviations: [DEV-001, DEV-002, DEV-003] }
+  - { name: validade-controle, legacyOrigin: "teste-E:4903", capture: { command: "abrir controle de validade", expectedExitCode: 0, determinismStrategy: "itens fixos" }, file: "validade-controle.png", format: "png", present: false, captureBy: null, capturedAt: null, sha256: null, deviations: [DEV-001, DEV-002, DEV-003] }
+  - { name: validade-form, legacyOrigin: "teste-E:4969", capture: { command: "incluir validade", expectedExitCode: 0, determinismStrategy: "form vazio" }, file: "validade-form.png", format: "png", present: false, captureBy: null, capturedAt: null, sha256: null, deviations: [DEV-001, DEV-002, DEV-003] }
+  - { name: scanner-drawer, legacyOrigin: "teste-E:2511", capture: { command: "abrir scanner", expectedExitCode: 0, determinismStrategy: "câmera do emulador" }, file: "scanner-drawer.png", format: "png", present: false, captureBy: null, capturedAt: null, sha256: null, deviations: [DEV-001, DEV-002, DEV-003] }
+  - { name: foto-drawer, legacyOrigin: "teste-E:2403", capture: { command: "abrir foto", expectedExitCode: 0, determinismStrategy: "seletor fixo" }, file: "foto-drawer.png", format: "png", present: false, captureBy: null, capturedAt: null, sha256: null, deviations: [DEV-001, DEV-002, DEV-003] }
+  - { name: produto-detalhe, legacyOrigin: "teste-E:4545", capture: { command: "abrir item da coleta", expectedExitCode: 0, determinismStrategy: "item fixo" }, file: "produto-detalhe.png", format: "png", present: false, captureBy: null, capturedAt: null, sha256: null, deviations: [DEV-001, DEV-002, DEV-003] }
+  - { name: catalogo-drawer-cv, legacyOrigin: "teste-E:5003", capture: { command: "abrir catálogo no formulário de validade", expectedExitCode: 0, determinismStrategy: "catálogo fixo" }, file: "catalogo-drawer-cv.png", format: "png", present: false, captureBy: null, capturedAt: null, sha256: null, deviations: [DEV-001, DEV-002, DEV-003] }
+  - { name: calculadora, legacyOrigin: "teste-E:5266", capture: { command: "abrir calculadora", expectedExitCode: 0, determinismStrategy: "display zerado" }, file: "calculadora.png", format: "png", present: false, captureBy: null, capturedAt: null, sha256: null, deviations: [DEV-001, DEV-002, DEV-003] }
+
+nonDeterministic: []
+
+skipped:
+  reason: null
+  emittedAt: null

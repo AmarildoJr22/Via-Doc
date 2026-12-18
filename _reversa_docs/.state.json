@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-11-29T01:23:21.361Z",
+  "lastCheckpoint": "2026-11-29T01:23:21.361Z",
+  "completedAgents": [
+    "mapper",
+    "analyst",
+    "storyteller",
+    "publisher"
+  ],
+  "pendingAgents": [],
+  "pages": {
+    "arquitetura.html": {
+      "status": "created",
+      "agent": "reversa-docs-mapper",
+      "hash": "sha256:50b804ebdff9ec5096646b44609604187901cdb577ae4333670c69784cad6c19"
+    },
+    "modulos.html": {
+      "status": "created",
+      "agent": "reversa-docs-mapper",
+      "hash": "sha256:178af363e778f1995667b2b760ade20c179cbda6f629c36ffe32ffb62183ac74"
+    },
+    "metricas.html": {
+      "status": "created",
+      "agent": "reversa-docs-analyst",
+      "hash": "sha256:85fa1fd29d3162f5f0a477a0f44e2964760618eddab4958fcd89d5819a58b2a8"
+    },
+    "glossario.html": {
+      "status": "created",
+      "agent": "reversa-docs-storyteller",
+      "hash": "sha256:2b27b69a369c277386d9928dc54413769948edbba5888cac65963108bd77a10e"
+    },
+    "deck.html": {
+      "status": "created",
+      "agent": "reversa-docs-storyteller",
+      "hash": "sha256:c5db51f8ab294187ddf2b2a25440e82549fbaef4f74a8fb8a79f559ce4c4e0fa"
+    },
+    "feature-catalogo-produtos.html": {
+      "status": "created",
+      "agent": "reversa-docs-storyteller",
+      "hash": "sha256:267d92be9733b6bdb8ac38faccedc6b9f557a1fc2225d992539eff4cfce423fb"
+    },
+    "feature-coletas.html": {
+      "status": "created",
+      "agent": "reversa-docs-storyteller",
+      "hash": "sha256:bb782dea4e667270baee54125f3e947cb4bc5e1bf3e5f93e49f50429c8c7867f"
+    },
+    "feature-compartilhamento-whatsapp.html": {
+      "status": "created",
+      "agent": "reversa-docs-storyteller",
+      "hash": "sha256:2d63fa77166c32ec2c3abc050c213adce833beba692afb6c3fb029ffa971173d"
+    },
+    "feature-configuracao-empresa.html": {
+      "status": "created",
+      "agent": "reversa-docs-storyteller",
+      "hash": "sha256:eb479a58e9943da24f33ed36e5e40cb078cb54d28ca61d29a1890cf81ae51b83"
+    },
+    "feature-historico.html": {
+      "status": "created",
+      "agent": "reversa-docs-storyteller",
+      "hash": "sha256:3b10e6155b993bc70d011869c4df927ca0de1f65cadd746f8cab3189d4382246"
+    },
+    "feature-notas-fiscais.html": {
+      "status": "created",
+      "agent": "reversa-docs-storyteller",
+      "hash": "sha256:340b00955ca2137c09051ca48601691410ed4c612e9c3d0cc468312013d3ac54"
+    },
+    "feature-pwa-offline.html": {
+      "status": "created",
+      "agent": "reversa-docs-storyteller",
+      "hash": "sha256:ca7ee3576e906ac71244d1ac0b772f22894712b6a0b8eab80b34f9f460acff41"
+    },
+    "feature-scanner-codigos.html": {
+      "status": "created",
+      "agent": "reversa-docs-storyteller",
+      "hash": "sha256:8bd86ecd4818c65a34b52df376a1752f044b40180087ab9f4e32a4b8c4eb795f"
+    },
+    "index.html": {
+      "status": "created",
+      "agent": "reversa-docs-publisher",
+      "hash": "sha256:12a4afcd226f759bf7748d8ee692712432bbb4b9ebef5ef4c7845311138db9dc"
+    }
+  },
+  "pagesGenerated": [
+    "arquitetura.html",
+    "modulos.html",
+    "metricas.html",
+    "glossario.html",
+    "deck.html",
+    "feature-catalogo-produtos.html",
+    "feature-coletas.html",
+    "feature-compartilhamento-whatsapp.html",
+    "feature-configuracao-empresa.html",
+    "feature-historico.html",
+    "feature-notas-fiscais.html",
+    "feature-pwa-offline.html",
+    "feature-scanner-codigos.html",
+    "index.html"
+  ],
+  "pagesOmitted": [
+    {
+      "page": "topologia.html",
+      "reason": "architecture.md nao declara variantes de topologia (single-file)"
+    },
+    {
+      "page": "timeline.html",
+      "reason": "sem .reversa/chronicle.md"
+    }
+  ],
+  "auxiliaryHtmls": [],
+  "auxiliaryHtmlsDiscovered": 0,
+  "auxiliaryDiscoveryAborted": false,
+  "cdnFallbackUsed": true,
+  "cdnFallbackDetails": [
+    {
+      "lib": "highcharts",
+      "primary": "code.highcharts.com",
+      "used": "cdn.jsdelivr.net",
+      "reason": "primary respondeu 403"
+    }
+  ],
+  "vendorLibraries": [
+    "three.min.js",
+    "OrbitControls.js",
+    "d3.v7.min.js",
+    "highcharts.js",
+    "highcharts-accessibility.js",
+    "highcharts-exporting.js",
+    "highcharts-treemap.js"
+  ],
+  "vendorMissing": [],
+  "notes": [
+    "Projeto single-file: o Code City usa os modulos LOGICOS do core (_reversa/context/modules.json), pois nao ha fronteira de arquivos por modulo.",
+    "Features geradas na raiz (feature-<id>.html): file:// bloqueia subrecursos via ../ no Chromium.",
+    "Sankey substituido por grafico de acoplamento (in/out-degree) por layout degenerado do modulo sankey do Highcharts 11.",
+    "glossario e deck construidos de _reversa_sdd/domain.md (sem .reversa/soul.md e sem .reversa/chronicle.md)."
+  ],
+  "smokeTestFailed": false,
+  "smokeTestErrors": [],
+  "brokenLinks": []
+}
